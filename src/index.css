@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-dark text-white font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(245, 166, 35, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 60%, rgba(57, 95, 160, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(10, 22, 40, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-edge rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600/50;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-brand-950 font-bold py-2.5 px-4 rounded-xl shadow-glow transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:ring-offset-2 focus:ring-offset-surface-dark active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-card hover:bg-surface-hover text-brand-400 font-bold py-2 px-4 rounded-xl border border-surface-edge transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  .glass-panel {
+    @apply bg-surface-card/80 backdrop-blur-xl border border-surface-edge/50 shadow-glass rounded-2xl;
+  }
+
+  .glass-card {
+    @apply bg-surface-card/60 backdrop-blur-md border border-surface-edge/40 shadow-card rounded-2xl hover:shadow-card-hover transition-all duration-300;
+  }
+
+  .input-field {
+    @apply block w-full rounded-xl border border-surface-edge/60 bg-surface-dark/60 py-2 px-3 text-white shadow-sm placeholder:text-white/30 focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/15 text-xs transition-all outline-none backdrop-blur-sm;
+  }
+
+  .dark-badge {
+    @apply px-2.5 py-0.5 text-[10px] font-extrabold rounded-full bg-brand-500/15 text-brand-400 border border-brand-500/20;
+  }
+
+  .section-header {
+    @apply px-6 py-3.5 bg-surface-dark/80 text-white flex items-center justify-between border-b border-surface-edge/30;
+  }
+}
+
+/* Star field dots */
+.star-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star-field::before,
+.star-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 60% 80%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 80% 70%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 5% 90%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(245,166,35,0.15), transparent),
+    radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 75% 85%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 95% 10%, rgba(255,255,255,0.2), transparent);
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+.star-field::after {
+  animation-delay: 3s;
+  opacity: 0.6;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Select option dark theme */
+select option {
+  @apply bg-surface-dark text-white;
+}
+
+/* Hide number input spinners globally across all pages */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5A623;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4891a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A1628;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#112240;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#bgGrad)" stroke="#1b3556" stroke-width="1"/>
+  <!-- Stylized N letterform -->
+  <path d="M14 36V12h3.5l12.5 16.5V12H33v24h-3.5L17 19.5V36H14z" fill="url(#nGrad)"/>
+  <!-- Subtle construction accent line -->
+  <line x1="14" y1="38" x2="34" y2="38" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+</svg>
