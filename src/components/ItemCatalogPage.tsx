@@ -155,7 +155,7 @@ export const ItemCatalogPage: React.FC<ItemCatalogPageProps> = ({
       </div>
 
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
           <span>⚠️ Network Offline: Displaying read-only local cached data. Please check your backend connection.</span>
         </div>
       )}

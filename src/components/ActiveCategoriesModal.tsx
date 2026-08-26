@@ -66,9 +66,9 @@ export const ActiveCategoriesModal: React.FC<ActiveCategoriesModalProps> = ({
           </button>
         </div>
 
-        <div className="p-3 bg-amber-500/10 rounded-2xl border border-amber-500/20 flex items-start space-x-2.5">
-          <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-amber-400 font-medium">
+        <div className="p-3 bg-brand-500/10 rounded-2xl border border-brand-500/20 flex items-start space-x-2.5">
+          <Info className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
+          <p className="text-xs text-brand-400 font-medium">
             Uncheck any BOQ Bill Section or trade category not required for this project. Ignored categories will be omitted from the final Bill of Quantities, Grand Summary, and Material/Procurement Schedules.
           </p>
         </div>

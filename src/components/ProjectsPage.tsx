@@ -167,7 +167,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 duration-200 text-white">
       
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold rounded-2xl flex items-center space-x-2">
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold rounded-2xl flex items-center space-x-2">
           <span>⚠️ Network Offline: Displaying read-only local cached data. Please check your backend connection.</span>
         </div>
       )}
@@ -626,7 +626,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
                                 <td className="py-3.5 px-4 max-w-xs">
                                   {item.preliminariesSubCategory && (
-                                    <span className="inline-block px-2 py-0.5 bg-amber-500/15 text-amber-400 font-extrabold text-[9px] rounded-md mb-1 border border-amber-500/20">
+                                    <span className="inline-block px-2 py-0.5 bg-brand-500/15 text-brand-400 font-extrabold text-[9px] rounded-md mb-1 border border-brand-500/20">
                                       {item.preliminariesSubCategory}
                                     </span>
                                   )}
@@ -661,7 +661,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                                     </span>
                                   )}
                                   {item.provisionalSubCategory && (
-                                    <span className="inline-block px-2 py-0.5 bg-amber-500/15 text-amber-950 font-extrabold text-[9px] rounded-md mb-1 border border-amber-500/30">
+                                    <span className="inline-block px-2 py-0.5 bg-brand-500/15 text-brand-950 font-extrabold text-[9px] rounded-md mb-1 border border-brand-500/30">
                                       {item.provisionalSubCategory}
                                     </span>
                                   )}
@@ -675,7 +675,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
                                 <td className="py-3.5 px-4 text-right font-mono font-bold text-white whitespace-nowrap">
                                   {payableQty.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {item.unit}
-                                  <div className="text-[9px] text-amber-400 font-semibold">+{item.wastePercentage}% waste</div>
+                                  <div className="text-[9px] text-brand-400 font-semibold">+{item.wastePercentage}% waste</div>
                                 </td>
 
                                 <td className="py-3.5 px-4 text-right font-sans whitespace-nowrap">

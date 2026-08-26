@@ -268,8 +268,8 @@ export const UserManagementPage: React.FC<UserManagementPageProps> = ({
       </div>
 
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
-          <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
+          <ShieldAlert className="w-4 h-4 text-brand-400 shrink-0" />
           <span>⚠️ Network Offline: Displaying read-only local cached data. Please check your backend connection.</span>
         </div>
       )}
@@ -383,7 +383,7 @@ export const UserManagementPage: React.FC<UserManagementPageProps> = ({
                               user.role.includes('Super Admin') ? 'bg-purple-500/15 text-purple-800 border-purple-500/20' :
                               user.role.includes('Chief') ? 'bg-brand-500/15 text-brand-400 border-brand-500/20' :
                               user.role.includes('Senior') ? 'bg-teal-500/15 text-teal-800 border-teal-500/20' :
-                              user.role.includes('Client') ? 'bg-amber-500/15 text-amber-300 border-amber-500/20' :
+                              user.role.includes('Client') ? 'bg-brand-500/15 text-brand-300 border-brand-500/20' :
                               'bg-surface-dark/60 text-white/90 border-surface-edge/30'
                             }`}>
                               {user.role}
@@ -398,7 +398,7 @@ export const UserManagementPage: React.FC<UserManagementPageProps> = ({
                           <div className="space-y-1 text-[11px]">
                             <div className="font-bold text-white/70">{user.authProvider}</div>
                             <div className="flex items-center space-x-1.5">
-                              <span className={`w-2 h-2 rounded-full ${user.mfaEnabled ? 'bg-emerald-500/100' : 'bg-amber-500/100'}`}></span>
+                              <span className={`w-2 h-2 rounded-full ${user.mfaEnabled ? 'bg-emerald-500/100' : 'bg-brand-500/100'}`}></span>
                               <span className="text-[10px] font-semibold text-white/40">
                                 {user.mfaEnabled ? '2FA Active' : '2FA Disabled'}
                               </span>
@@ -424,7 +424,7 @@ export const UserManagementPage: React.FC<UserManagementPageProps> = ({
                         <td className="py-4 px-4 text-center">
                           <span className={`px-2.5 py-1 text-[10px] font-extrabold rounded-full border ${
                             user.status === 'Active' ? 'bg-emerald-500/15 text-emerald-800 border-emerald-500/20' :
-                            user.status === 'Pending Invite' ? 'bg-amber-500/15 text-amber-300 border-amber-500/20' :
+                            user.status === 'Pending Invite' ? 'bg-brand-500/15 text-brand-300 border-brand-500/20' :
                             'bg-rose-100 text-rose-800 border-rose-200'
                           }`}>
                             {user.status}

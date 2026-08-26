@@ -724,7 +724,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
       </div>
 
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
           <span>⚠️ Network Offline: Displaying read-only local cached data. Please check your backend connection.</span>
         </div>
       )}
@@ -743,7 +743,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
             </div>
 
             {editingRecordId && (
-              <span className="text-xs font-extrabold px-3 py-1 bg-amber-500/15 text-amber-300 border border-amber-500/40 rounded-xl flex items-center space-x-1">
+              <span className="text-xs font-extrabold px-3 py-1 bg-brand-500/15 text-brand-300 border border-brand-500/40 rounded-xl flex items-center space-x-1">
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>Editing Saved Rate Build-Up</span>
               </span>
@@ -916,10 +916,10 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
           )}
 
           {isExcavationTrade && (
-            <div className="sm:col-span-3 bg-gradient-to-r from-amber-950 via-slate-900 to-slate-950 text-white p-4 rounded-2xl border border-amber-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="sm:col-span-3 bg-gradient-to-r from-brand-950 via-slate-900 to-slate-950 text-white p-4 rounded-2xl border border-brand-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center space-x-1.5">
-                  <Shovel className="w-4 h-4 text-amber-400" />
+                <span className="text-xs font-black text-brand-400 uppercase tracking-wider flex items-center space-x-1.5">
+                  <Shovel className="w-4 h-4 text-brand-400" />
                   <span>Topsoil Stripping & Earthworks Mode ({earthworksMode === 'mechanical' ? 'Machinery Hire' : 'Manual Labor Gang'}) — {selectedLocation}</span>
                 </span>
                 <p className="text-[11px] text-slate-300 mt-0.5">
@@ -930,7 +930,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
               </div>
               <div className="text-right shrink-0">
                 <span className="text-[10px] text-white/30 uppercase font-bold block">Derived Earthworks Base Cost</span>
-                <span className="text-xl font-black text-amber-400 font-mono">₦{calculatedEarthworksMaterial.toLocaleString()} / {unit}</span>
+                <span className="text-xl font-black text-brand-400 font-mono">₦{calculatedEarthworksMaterial.toLocaleString()} / {unit}</span>
               </div>
             </div>
           )}
@@ -972,9 +972,9 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                   setWastePercent(val);
                 }
               }} 
-              className="input-field font-bold text-amber-400 text-center text-xs" 
+              className="input-field font-bold text-brand-400 text-center text-xs" 
             />
-            <span className="text-[10px] text-amber-300 mt-1 block">
+            <span className="text-[10px] text-brand-300 mt-1 block">
               {isExcavationTrade ? 'Topsoil volume expansion allowance' : 'Handling & spillage waste. Set to 0% if waste is already accounted for in Taking-Off.'}
             </span>
           </div>
@@ -996,10 +996,10 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
 
         {/* 🚜 1. TOPSOIL STRIPPING & EARTHWORKS EXCAVATION SUB-CALCULATOR */}
         {isExcavationTrade && (
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950 p-6 rounded-2xl text-white space-y-4 border border-amber-800/60 shadow-lg font-sans">
+          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950 p-6 rounded-2xl text-white space-y-4 border border-brand-800/60 shadow-lg font-sans">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-3 gap-2">
               <div className="flex items-center space-x-2">
-                <Shovel className="w-5 h-5 text-amber-400" />
+                <Shovel className="w-5 h-5 text-brand-400" />
                 <h3 className="text-xs font-extrabold text-white uppercase tracking-wider">
                   Topsoil Stripping & Earthworks Execution Sub-Calculator
                 </h3>
@@ -1011,7 +1011,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                   type="button"
                   onClick={() => setEarthworksMode('mechanical')}
                   className={`px-3 py-1 rounded-lg font-bold transition-all flex items-center space-x-1 ${
-                    earthworksMode === 'mechanical' ? 'bg-amber-500/100 text-slate-950 shadow-sm' : 'text-white/30 hover:text-white'
+                    earthworksMode === 'mechanical' ? 'bg-brand-500/100 text-slate-950 shadow-sm' : 'text-white/30 hover:text-white'
                   }`}
                 >
                   <Truck className="w-3.5 h-3.5" />
@@ -1077,7 +1077,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                       onChange={(e) => setSoilBulkingPercent(parseFloat(e.target.value) || 0)}
                       className="input-field bg-surface-dark/80 text-white border-slate-700 font-bold text-xs text-center" 
                     />
-                    <span className="text-[10px] text-amber-400 mt-1 block">Volume expansion of stripped topsoil</span>
+                    <span className="text-[10px] text-brand-400 mt-1 block">Volume expansion of stripped topsoil</span>
                   </div>
 
                 </div>
@@ -1085,8 +1085,8 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                 {/* Earthworks Mechanical Breakdown Callout */}
                 <div className="p-4 bg-surface-dark/80/90 rounded-xl text-xs text-slate-200 border border-slate-700/80 space-y-2">
                   <div className="flex items-center justify-between border-b border-slate-700/60 pb-2">
-                    <span className="text-amber-400 font-extrabold text-xs uppercase tracking-wider flex items-center space-x-1.5">
-                      <Truck className="w-4 h-4 text-amber-400" />
+                    <span className="text-brand-400 font-extrabold text-xs uppercase tracking-wider flex items-center space-x-1.5">
+                      <Truck className="w-4 h-4 text-brand-400" />
                       <span>Mechanical Earthworks Breakdown ({currentItem.name})</span>
                     </span>
                     <span className="text-[11px] text-slate-300 font-mono">
@@ -1098,13 +1098,13 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                     <div className="p-2.5 bg-surface-dark/80 rounded-lg border border-slate-700">
                       <span className="text-white/30 block font-sans text-[10px] font-bold uppercase">1. Plant Machinery Hire Cost</span>
                       <span className="text-white font-black text-xs">₦{excavatorHireRate.toLocaleString()} / {unit}</span>
-                      <span className="text-amber-400 block text-[10px] font-sans font-bold">Bulldozer / Excavator stripping fee</span>
+                      <span className="text-brand-400 block text-[10px] font-sans font-bold">Bulldozer / Excavator stripping fee</span>
                     </div>
 
                     <div className="p-2.5 bg-surface-dark/80 rounded-lg border border-slate-700">
                       <span className="text-white/30 block font-sans text-[10px] font-bold uppercase">2. Spoil Carting Away & Disposal</span>
                       <span className="text-white font-black text-xs">₦{spoilHaulageRate.toLocaleString()} / {unit}</span>
-                      <span className="text-amber-400 block text-[10px] font-sans font-bold">Tipper lorry haulage fee</span>
+                      <span className="text-brand-400 block text-[10px] font-sans font-bold">Tipper lorry haulage fee</span>
                     </div>
                   </div>
 
@@ -1112,7 +1112,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                     <span className="text-[11px] text-slate-300 font-sans">
                       Derived Earthworks Base Rate (with +{soilBulkingPercent}% soil bulking) = (₦{excavatorHireRate} + ₦{spoilHaulageRate}) × (1 + {soilBulkingPercent}%)
                     </span>
-                    <span className="text-sm font-black text-amber-400 font-mono">
+                    <span className="text-sm font-black text-brand-400 font-mono">
                       = ₦{calculatedEarthworksMaterial.toLocaleString()} / {unit}
                     </span>
                   </div>
@@ -1540,8 +1540,8 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
           <div className="flex items-center space-x-6 shrink-0">
             {isReinforcementTrade && quantityTons !== undefined && quantityTons > 0 && (
               <div className="text-right border-r border-slate-700/50 pr-6">
-                <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">BBS Costed Total</span>
-                <span className="text-xl font-black text-amber-400 font-mono">
+                <span className="text-[10px] text-brand-400 font-bold uppercase tracking-wider block">BBS Costed Total</span>
+                <span className="text-xl font-black text-brand-400 font-mono">
                   ₦{(compositeRate * quantityTons).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
                 <span className="text-[9px] text-white/30 block font-semibold">For {quantityTons.toFixed(4)} tons</span>
@@ -1611,12 +1611,12 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                 </tr>
               ) : (
                 analyses.map((item) => (
-                  <tr key={item.id} className={`hover:bg-surface-dark/40/80 transition-colors ${editingRecordId === item.id ? 'bg-amber-500/10/60' : ''}`}>
+                  <tr key={item.id} className={`hover:bg-surface-dark/40/80 transition-colors ${editingRecordId === item.id ? 'bg-brand-500/10/60' : ''}`}>
                     <td className="py-3.5 px-4 font-bold text-white">
                       <div className="flex items-center space-x-2">
                         <span>{item.title}</span>
                         {editingRecordId === item.id && (
-                          <span className="text-[10px] px-2 py-0.5 bg-amber-500/100 text-white font-extrabold rounded">Editing</span>
+                          <span className="text-[10px] px-2 py-0.5 bg-brand-500/100 text-white font-extrabold rounded">Editing</span>
                         )}
                       </div>
                     </td>
@@ -1646,7 +1646,7 @@ export const RateAnalysisPage: React.FC<RateAnalysisPageProps> = ({
                         <button
                           type="button"
                           onClick={() => handleEditRateRecord(item)}
-                          className="p-1.5 text-white/50 hover:text-amber-300 hover:bg-amber-500/15 rounded-lg transition-colors"
+                          className="p-1.5 text-white/50 hover:text-brand-300 hover:bg-brand-500/15 rounded-lg transition-colors"
                           title="Edit / Adjust Rate Build-Up"
                         >
                           <Edit3 className="w-4 h-4" />

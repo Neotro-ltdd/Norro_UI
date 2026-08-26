@@ -399,16 +399,16 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
 
                 {/* DYNAMIC PRELIMINARIES SUB-CATEGORY & PRESETS SELECTOR */}
                 {formData.boqSection === 'Bill 1: Preliminaries' && (
-                  <div className="sm:col-span-2 bg-amber-500/5 p-4 rounded-2xl border border-amber-500/20 space-y-3">
+                  <div className="sm:col-span-2 bg-brand-500/5 p-4 rounded-2xl border border-brand-500/20 space-y-3">
                     <div>
-                      <label className="block text-xs font-bold text-amber-400 mb-1 flex items-center space-x-1.5">
-                        <Info className="w-4 h-4 text-amber-400" />
+                      <label className="block text-xs font-bold text-brand-400 mb-1 flex items-center space-x-1.5">
+                        <Info className="w-4 h-4 text-brand-400" />
                         <span>Bill 1 Preliminaries Sub-Category *</span>
                       </label>
                       <select 
                         value={formData.preliminariesSubCategory || PRELIMINARIES_SUB_CATEGORIES[0]}
                         onChange={(e) => setFormData({ ...formData, preliminariesSubCategory: e.target.value as PreliminariesSubCategory })}
-                        className="input-field font-bold text-amber-300 bg-surface-card border-amber-500/30 text-xs"
+                        className="input-field font-bold text-brand-300 bg-surface-card border-brand-500/30 text-xs"
                       >
                         {PRELIMINARIES_SUB_CATEGORIES.map(cat => (
                           <option key={cat} value={cat}>{cat}</option>
@@ -417,7 +417,7 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider block mb-1.5">
+                      <span className="text-[11px] font-bold text-brand-400 uppercase tracking-wider block mb-1.5">
                         Standard Preliminaries Preset Selector
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1">
@@ -435,15 +435,15 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                                 element: 'Other'
                               });
                             }}
-                            className="p-2 text-left bg-surface-card hover:bg-amber-500/15 border border-amber-500/20 rounded-xl transition-all text-[11px] space-y-0.5 group"
+                            className="p-2 text-left bg-surface-card hover:bg-brand-500/15 border border-brand-500/20 rounded-xl transition-all text-[11px] space-y-0.5 group"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-mono font-bold text-amber-300 text-[10px]">{preset.code}</span>
+                              <span className="font-mono font-bold text-brand-300 text-[10px]">{preset.code}</span>
                               <span className="font-bold text-indigo-300 text-[9px] uppercase px-1.5 py-0.2 bg-indigo-500/10 rounded">
                                 {preset.defaultUnit}
                               </span>
                             </div>
-                            <div className="font-extrabold text-white/90 group-hover:text-amber-300 truncate">{preset.title}</div>
+                            <div className="font-extrabold text-white/90 group-hover:text-brand-300 truncate">{preset.title}</div>
                           </button>
                         ))}
                       </div>
@@ -777,16 +777,16 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
 
                 {/* DYNAMIC PROVISIONAL / PC SUMS SUB-CATEGORY & PRESETS SELECTOR */}
                 {formData.boqSection === 'Bill 9: Provisional / PC Sums' && (
-                  <div className="sm:col-span-2 bg-amber-950/10 p-4 rounded-2xl border border-amber-500/30 space-y-3">
+                  <div className="sm:col-span-2 bg-brand-950/10 p-4 rounded-2xl border border-brand-500/30 space-y-3">
                     <div>
-                      <label className="block text-xs font-bold text-amber-300 mb-1 flex items-center space-x-1.5">
-                        <Info className="w-4 h-4 text-amber-300" />
+                      <label className="block text-xs font-bold text-brand-300 mb-1 flex items-center space-x-1.5">
+                        <Info className="w-4 h-4 text-brand-300" />
                         <span>Bill 9 Provisional / PC Sums Sub-Category *</span>
                       </label>
                       <select 
                         value={formData.provisionalSubCategory || PROVISIONAL_SUB_CATEGORIES[0]}
                         onChange={(e) => setFormData({ ...formData, provisionalSubCategory: e.target.value as ProvisionalSubCategory })}
-                        className="input-field font-bold text-amber-300 bg-surface-card border-amber-500/30 text-xs"
+                        className="input-field font-bold text-brand-300 bg-surface-card border-brand-500/30 text-xs"
                       >
                         {PROVISIONAL_SUB_CATEGORIES.map(cat => (
                           <option key={cat} value={cat}>{cat}</option>
@@ -795,7 +795,7 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider block mb-1.5">
+                      <span className="text-[11px] font-bold text-brand-400 uppercase tracking-wider block mb-1.5">
                         Standard Provisional & PC Sums Preset Selector (BESMM4 / NRM2)
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1">
@@ -813,15 +813,15 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                                 unit: preset.defaultUnit
                               });
                             }}
-                            className="p-2 text-left bg-surface-card hover:bg-amber-500/15 border border-amber-500/30 rounded-xl transition-all text-[11px] space-y-0.5 group"
+                            className="p-2 text-left bg-surface-card hover:bg-brand-500/15 border border-brand-500/30 rounded-xl transition-all text-[11px] space-y-0.5 group"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-mono font-bold text-amber-400 text-[10px]">{preset.code}</span>
+                              <span className="font-mono font-bold text-brand-400 text-[10px]">{preset.code}</span>
                               <span className="font-bold text-brand-300 text-[9px] uppercase px-1.5 py-0.2 bg-brand-500/10 rounded">
                                 {preset.defaultUnit}
                               </span>
                             </div>
-                            <div className="font-extrabold text-white/90 group-hover:text-amber-300 truncate">{preset.title}</div>
+                            <div className="font-extrabold text-white/90 group-hover:text-brand-300 truncate">{preset.title}</div>
                           </button>
                         ))}
                       </div>
@@ -1133,12 +1133,12 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                 )}
 
                 {formData.unit === 'nr' && (
-                  <div className="bg-amber-500/10/60 p-4 rounded-xl border border-amber-100 flex items-center justify-between">
+                  <div className="bg-brand-500/10/60 p-4 rounded-xl border border-brand-100 flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-amber-400 block">Itemized Item Count</span>
-                      <span className="text-xs text-amber-300">Calculated directly using the Timesing count multiplier field above.</span>
+                      <span className="text-xs font-bold text-brand-400 block">Itemized Item Count</span>
+                      <span className="text-xs text-brand-300">Calculated directly using the Timesing count multiplier field above.</span>
                     </div>
-                    <span className="text-2xl font-black text-amber-400">{calculateGrossQuantity(formData)} nr</span>
+                    <span className="text-2xl font-black text-brand-400">{calculateGrossQuantity(formData)} nr</span>
                   </div>
                 )}
 
@@ -1202,8 +1202,8 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="bg-amber-500/5 p-5 rounded-2xl border border-amber-500/20 space-y-3">
-                    <label className="block text-xs font-extrabold text-amber-400">
+                  <div className="bg-brand-500/5 p-5 rounded-2xl border border-brand-500/20 space-y-3">
+                    <label className="block text-xs font-extrabold text-brand-400">
                       Waste & Cutting Allowance (%)
                     </label>
                     <div className="flex items-center space-x-3">
@@ -1214,11 +1214,11 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                         max="30"
                         value={formData.wastePercentage}
                         onChange={(e) => setFormData({ ...formData, wastePercentage: parseFloat(e.target.value) || 0 })}
-                        className="input-field w-28 font-black text-amber-400 text-center text-sm" 
+                        className="input-field w-28 font-black text-brand-400 text-center text-sm" 
                       />
-                      <span className="text-xs text-amber-300 font-bold">% Standard Waste</span>
+                      <span className="text-xs text-brand-300 font-bold">% Standard Waste</span>
                     </div>
-                    <span className="text-[11px] text-amber-300 block">
+                    <span className="text-[11px] text-brand-300 block">
                       Standard industry waste allowance for {formData.element} is typically 5.0% - 7.0%.
                     </span>
                   </div>
@@ -1232,7 +1232,7 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                         <span>Net Quantity (from dimensions):</span>
                         <span className="font-mono font-bold">{netQty.toFixed(2)} {formData.unit}</span>
                       </div>
-                      <div className="text-xs text-amber-300 flex justify-between">
+                      <div className="text-xs text-brand-300 flex justify-between">
                         <span>Waste Margin (+{formData.wastePercentage}%):</span>
                         <span className="font-mono font-bold">+{(payableQty - netQty).toFixed(2)} {formData.unit}</span>
                       </div>
@@ -1273,25 +1273,25 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                   </span>
                 </div>
 
-                <div className="font-mono border-2 border-amber-900/20 bg-amber-500/10/20 rounded-2xl overflow-hidden shadow-inner text-xs">
-                  <div className="bg-amber-900 text-amber-50 px-4 py-2 flex items-center justify-between font-sans">
+                <div className="font-mono border-2 border-brand-900/20 bg-brand-500/10/20 rounded-2xl overflow-hidden shadow-inner text-xs">
+                  <div className="bg-brand-900 text-brand-50 px-4 py-2 flex items-center justify-between font-sans">
                     <span className="font-bold">DIMENSION PAPER SHEET — {formData.classificationCode}</span>
-                    <span className="text-xs text-amber-200 font-mono">Ref: {formData.itemReference || 'NEW-ENTRY'}</span>
+                    <span className="text-xs text-brand-200 font-mono">Ref: {formData.itemReference || 'NEW-ENTRY'}</span>
                   </div>
 
-                  <div className="grid grid-cols-12 bg-amber-500/10 text-amber-400 font-extrabold border-b border-amber-500/20 p-2.5 text-center">
-                    <div className="col-span-2 border-r border-amber-500/20">Timesing</div>
-                    <div className="col-span-3 border-r border-amber-500/20">Dimension (m)</div>
-                    <div className="col-span-3 border-r border-amber-500/20">Result ({formData.unit})</div>
+                  <div className="grid grid-cols-12 bg-brand-500/10 text-brand-400 font-extrabold border-b border-brand-500/20 p-2.5 text-center">
+                    <div className="col-span-2 border-r border-brand-500/20">Timesing</div>
+                    <div className="col-span-3 border-r border-brand-500/20">Dimension (m)</div>
+                    <div className="col-span-3 border-r border-brand-500/20">Result ({formData.unit})</div>
                     <div className="col-span-4">Description & Location</div>
                   </div>
 
-                  <div className="p-3 divide-y divide-amber-200/60 bg-surface-card/80">
+                  <div className="p-3 divide-y divide-brand-200/60 bg-surface-card/80">
                     <div className="grid grid-cols-12 py-2 items-center">
-                      <div className="col-span-2 text-center font-bold text-white border-r border-amber-500/20">
+                      <div className="col-span-2 text-center font-bold text-white border-r border-brand-500/20">
                         {formData.timesing} /
                       </div>
-                      <div className="col-span-3 text-center border-r border-amber-500/20">
+                      <div className="col-span-3 text-center border-r border-brand-500/20">
                         {formData.unit === 'm³' && (
                           <>
                             <div>{formData.length?.toFixed(2)}</div>
@@ -1314,7 +1314,7 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                           </>
                         )}
                       </div>
-                      <div className="col-span-3 text-center font-bold text-white border-r border-amber-500/20">
+                      <div className="col-span-3 text-center font-bold text-white border-r border-brand-500/20">
                         {calculateGrossQuantity(formData).toFixed(2)}
                       </div>
                       <div className="col-span-4 pl-3 font-sans text-white/70">
@@ -1326,14 +1326,14 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                     {/* Deductions */}
                     {formData.deductions.map((d) => (
                       <div key={d.id} className="grid grid-cols-12 py-2 items-center text-rose-800 bg-rose-50/50">
-                        <div className="col-span-2 text-center font-bold border-r border-amber-500/20">
+                        <div className="col-span-2 text-center font-bold border-r border-brand-500/20">
                           DDT {d.timesing} /
                         </div>
-                        <div className="col-span-3 text-center border-r border-amber-500/20">
+                        <div className="col-span-3 text-center border-r border-brand-500/20">
                           <div>{d.length.toFixed(2)}</div>
                           <div>{d.height.toFixed(2)}</div>
                         </div>
-                        <div className="col-span-3 text-center font-bold border-r border-amber-500/20">
+                        <div className="col-span-3 text-center font-bold border-r border-brand-500/20">
                           -{(d.timesing * d.length * d.height).toFixed(2)}
                         </div>
                         <div className="col-span-4 pl-3 font-sans text-xs">
@@ -1348,7 +1348,7 @@ export const TakingOffModal: React.FC<TakingOffModalProps> = ({
                       <div className="col-span-4 font-bold text-white">{netQty.toFixed(2)} {formData.unit}</div>
 
                       <div className="col-span-8 pr-4 text-right font-bold text-white/70">Waste Margin ({formData.wastePercentage}%):</div>
-                      <div className="col-span-4 font-bold text-amber-300">+{(payableQty - netQty).toFixed(2)} {formData.unit}</div>
+                      <div className="col-span-4 font-bold text-brand-300">+{(payableQty - netQty).toFixed(2)} {formData.unit}</div>
 
                       <div className="col-span-8 pr-4 text-right font-black text-white text-sm">Payable Quantity:</div>
                       <div className="col-span-4 font-black text-brand-300 text-sm">{payableQty.toFixed(2)} {formData.unit}</div>

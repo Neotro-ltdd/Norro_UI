@@ -101,7 +101,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 duration-200">
       
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold rounded-2xl flex items-center space-x-2">
           <span>⚠️ Network Offline: Displaying read-only local cached data. Please check your backend connection.</span>
         </div>
       )}
@@ -134,7 +134,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
 
           <div className="bg-surface-dark text-white px-4 py-2 rounded-2xl text-right shadow-md">
             <span className="text-[10px] font-bold text-white/30 uppercase block">Total Measured Portfolio</span>
-            <span className="text-base font-black text-amber-400 font-mono">
+            <span className="text-base font-black text-brand-400 font-mono">
               ₦{(portfolioValue / 1000000).toFixed(1)}M
             </span>
           </div>
@@ -263,7 +263,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                   }}
                   className="w-full py-2.5 bg-surface-dark hover:bg-surface-dark/80 text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center space-x-2 transition-all"
                 >
-                  <Printer className="w-4 h-4 text-amber-400" />
+                  <Printer className="w-4 h-4 text-brand-400" />
                   <span>Open & Download BOQ Bill</span>
                 </button>
 

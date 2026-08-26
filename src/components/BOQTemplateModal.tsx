@@ -326,7 +326,7 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
       {/* Top Floating Control Bar */}
       <div className="w-full max-w-4xl bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between text-white mb-6 shrink-0 shadow-2xl print:hidden">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="w-8 h-8 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
@@ -349,7 +349,7 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
 
           <button
             onClick={handleTriggerPrint}
-            className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl flex items-center space-x-2 shadow-lg transition-all"
+            className="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-black text-xs rounded-xl flex items-center space-x-2 shadow-lg transition-all"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save as PDF</span>
@@ -380,7 +380,7 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
         >
           {/* Top Brand & Decorative Accent Line */}
           <div>
-            <div className="w-full h-2 bg-amber-500 mb-8"></div>
+            <div className="w-full h-2 bg-brand-500 mb-8"></div>
 
             <div className="flex items-center justify-between border-b-2 border-slate-900 pb-6 mb-12">
               <div>
@@ -392,7 +392,7 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
 
               <div className="text-right">
                 <div className="text-xs font-extrabold text-slate-900 uppercase">OFFICIAL TENDER DOCUMENT</div>
-                <div className="text-xs font-mono font-bold text-amber-600 mt-1">
+                <div className="text-xs font-mono font-bold text-brand-600 mt-1">
                   REF: {project.projectCode}-BOQ-2026
                 </div>
               </div>
@@ -412,7 +412,7 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
                 FOR THE CONSTRUCTION OF {project.name.toUpperCase()}
               </p>
 
-              <div className="w-32 h-1.5 bg-amber-500 mt-4"></div>
+              <div className="w-32 h-1.5 bg-brand-500 mt-4"></div>
             </div>
 
             {/* Metadata Grid */}
@@ -577,8 +577,8 @@ export const BOQTemplateModal: React.FC<BOQTemplateModalProps> = ({
 
                   {/* Warm Gold Highlighted Grand Total Row (#f4e6d0) */}
                   <tr className="bg-[#f4e6d0] font-black border-t-2 border-slate-900 boq-table-row" style={{ backgroundColor: '#f4e6d0' }}>
-                    <td colSpan={4} className="border-r border-amber-300"></td>
-                    <td className="py-3.5 px-4 text-right uppercase text-sm font-black text-slate-900 border-r border-amber-300">
+                    <td colSpan={4} className="border-r border-brand-300"></td>
+                    <td className="py-3.5 px-4 text-right uppercase text-sm font-black text-slate-900 border-r border-brand-300">
                       GRAND TOTAL
                     </td>
                     <td className="py-3.5 px-4 font-mono text-base text-right font-black text-slate-950">

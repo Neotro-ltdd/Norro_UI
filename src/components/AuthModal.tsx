@@ -133,9 +133,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {mode === 'login' && (
           <form onSubmit={handleLoginSubmit} className="space-y-4">
             
-            <div className="p-3 bg-amber-500/10 rounded-2xl border border-amber-500/20 text-xs text-amber-400 space-y-1">
+            <div className="p-3 bg-brand-500/10 rounded-2xl border border-brand-500/20 text-xs text-brand-400 space-y-1">
               <div className="font-extrabold flex items-center space-x-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-brand-400" />
                 <span>Seeded Superadmin Credentials:</span>
               </div>
               <div className="font-mono text-[11px]">Email: <strong>admin@norro.com</strong></div>

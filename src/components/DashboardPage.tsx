@@ -58,7 +58,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   }, 0);
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 font-sans">
+    <div className="p-4 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-6 md:space-y-8 font-sans">
       
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -66,10 +66,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <div className="flex items-center space-x-2">
             <span className="text-xs text-white/30 font-medium">Quantity Surveying Workspace</span>
           </div>
-          <h1 className="text-3xl font-black text-white mt-2 tracking-tight">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1.5 tracking-tight break-words">
             Welcome back, {currentUser.fullName}!
           </h1>
-          <p className="mt-1 text-xs text-white/30 max-w-2xl">
+          <p className="mt-1 text-xs text-white/30 max-w-2xl leading-relaxed">
             {currentUser.jobTitle} • {currentUser.department} — Live cost estimation, taking-off sheets & BOQ analytics.
           </p>
         </div>
@@ -86,7 +86,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </div>
 
       {isOffline && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold rounded-2xl flex items-center space-x-2">
+        <div className="p-4 bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold rounded-2xl flex items-center space-x-2">
           <span>⚠️ Network Offline: Displaying cached data. Check your backend connection.</span>
         </div>
       )}
@@ -132,7 +132,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <div className="glass-card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-white/40 uppercase tracking-wider">Estimated Value</span>
-            <div className="p-2 bg-amber-500/10 rounded-xl text-amber-400 border border-amber-500/20">
+            <div className="p-2 bg-brand-500/10 rounded-xl text-brand-400 border border-brand-500/20">
               <DollarSign className="w-5 h-5" />
             </div>
           </div>

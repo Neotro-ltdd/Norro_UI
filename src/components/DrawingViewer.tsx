@@ -105,7 +105,7 @@ export const DrawingViewer: React.FC<DrawingViewerProps> = ({
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
 
-          <span className="text-[10px] font-mono font-bold w-10 text-center text-amber-400">
+          <span className="text-[10px] font-mono font-bold w-10 text-center text-brand-400">
             {zoomLevel}%
           </span>
 

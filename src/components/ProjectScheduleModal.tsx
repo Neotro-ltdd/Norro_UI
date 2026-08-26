@@ -29,7 +29,7 @@ interface ScheduleActivity {
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string; bar: string }> = {
   milestone: { bg: 'bg-brand-500/15', text: 'text-brand-400', bar: 'bg-brand-500' },
-  procurement: { bg: 'bg-amber-500/15', text: 'text-amber-400', bar: 'bg-amber-500' },
+  procurement: { bg: 'bg-brand-500/15', text: 'text-brand-400', bar: 'bg-brand-500' },
   structural: { bg: 'bg-navy-500/15', text: 'text-navy-300', bar: 'bg-navy-500' },
   envelope: { bg: 'bg-emerald-500/15', text: 'text-emerald-400', bar: 'bg-emerald-500' },
   mep: { bg: 'bg-teal-500/15', text: 'text-teal-400', bar: 'bg-teal-500' },
@@ -206,7 +206,7 @@ function downloadPDF(project: Project, activities: ScheduleActivity[], monthColu
     td { padding: 4px 8px; border-bottom: 1px solid #e5e7eb; font-size: 9px; }
     tr:nth-child(even) td { background: #f8fafc; }
     .bar { height: 14px; border-radius: 3px; position: relative; }
-    .bar-milestone { background: #F5A623; }
+    .bar-milestone { background: #1D9E75; }
     .bar-procurement { background: #d97706; }
     .bar-structural { background: #0A1628; }
     .bar-envelope { background: #059669; }
@@ -216,7 +216,7 @@ function downloadPDF(project: Project, activities: ScheduleActivity[], monthColu
     .key-item { display: flex; align-items: center; gap: 4px; }
     .key-dot { width: 10px; height: 10px; border-radius: 2px; }
     .notes { margin-top: 15px; font-size: 9px; color: #666; line-height: 1.5; }
-    .procurement-note { background: #fef3c7; border-left: 3px solid #F5A623; padding: 8px 12px; margin-top: 12px; font-size: 9px; line-height: 1.5; }
+    .procurement-note { background: #fef3c7; border-left: 3px solid #1D9E75; padding: 8px 12px; margin-top: 12px; font-size: 9px; line-height: 1.5; }
     .footer { margin-top: 20px; border-top: 2px solid #0A1628; padding-top: 8px; display: flex; justify-content: space-between; font-size: 8px; color: #999; }
     @media print { .page { padding: 15px 25px; } }
   </style>
@@ -277,7 +277,7 @@ function downloadPDF(project: Project, activities: ScheduleActivity[], monthColu
   html += `</tbody></table>
 
   <div class="key">
-    <div class="key-item"><div class="key-dot" style="background:#F5A623"></div><strong>Procurement Milestone</strong></div>
+    <div class="key-item"><div class="key-dot" style="background:#1D9E75"></div><strong>Procurement Milestone</strong></div>
     <div class="key-item"><div class="key-dot" style="background:#d97706"></div><em>Long-Lead Ordering Window</em></div>
     <div class="key-item"><div class="key-dot" style="background:#0A1628"></div><strong>Structural Works</strong></div>
     <div class="key-item"><div class="key-dot" style="background:#059669"></div>Secondary Structure / Envelope</div>

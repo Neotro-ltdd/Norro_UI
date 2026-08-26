@@ -598,7 +598,7 @@ export const MaterialScheduleModal: React.FC<MaterialScheduleModalProps> = ({
       {/* Top Floating Control Bar */}
       <div className="w-full max-w-4xl bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between text-white mb-6 shrink-0 shadow-2xl print:hidden">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="w-8 h-8 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
@@ -621,7 +621,7 @@ export const MaterialScheduleModal: React.FC<MaterialScheduleModalProps> = ({
 
           <button
             onClick={() => window.print()}
-            className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl flex items-center space-x-2 shadow-lg transition-all"
+            className="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-black text-xs rounded-xl flex items-center space-x-2 shadow-lg transition-all"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save as PDF</span>
@@ -651,7 +651,7 @@ export const MaterialScheduleModal: React.FC<MaterialScheduleModalProps> = ({
         >
           {/* Top Brand & Decorative Accent Line */}
           <div>
-            <div className="w-full h-2 bg-amber-500 mb-8"></div>
+            <div className="w-full h-2 bg-brand-500 mb-8"></div>
 
             <div className="flex items-center justify-between border-b-2 border-slate-900 pb-6 mb-12">
               <div>
@@ -663,7 +663,7 @@ export const MaterialScheduleModal: React.FC<MaterialScheduleModalProps> = ({
 
               <div className="text-right">
                 <div className="text-xs font-extrabold text-slate-900 uppercase">OFFICIAL TENDER DOCUMENT</div>
-                <div className="text-xs font-mono font-bold text-amber-600 mt-1">
+                <div className="text-xs font-mono font-bold text-brand-600 mt-1">
                   REF: {project.projectCode}-{activeDetails.refSuffix}-2026
                 </div>
               </div>
@@ -683,7 +683,7 @@ export const MaterialScheduleModal: React.FC<MaterialScheduleModalProps> = ({
                 FOR THE CONSTRUCTION OF {project.name.toUpperCase()}
               </p>
 
-              <div className="w-32 h-1.5 bg-amber-500 mt-4"></div>
+              <div className="w-32 h-1.5 bg-brand-500 mt-4"></div>
             </div>
 
             {/* Metadata Grid */}

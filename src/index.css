@@ -8,7 +8,7 @@
   body {
     @apply bg-surface-dark text-white font-sans antialiased;
     background-image: 
-      radial-gradient(ellipse at 20% 20%, rgba(245, 166, 35, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 20%, rgba(29, 158, 117, 0.04) 0%, transparent 50%),
       radial-gradient(ellipse at 80% 60%, rgba(57, 95, 160, 0.04) 0%, transparent 50%),
       radial-gradient(ellipse at 50% 80%, rgba(10, 22, 40, 0.03) 0%, transparent 50%);
     background-attachment: fixed;
@@ -90,7 +90,7 @@
     radial-gradient(1px 1px at 80% 70%, rgba(255,255,255,0.2), transparent),
     radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.15), transparent),
     radial-gradient(1px 1px at 5% 90%, rgba(255,255,255,0.2), transparent),
-    radial-gradient(1px 1px at 50% 50%, rgba(245,166,35,0.15), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(29,158,117,0.15), transparent),
     radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.2), transparent),
     radial-gradient(1px 1px at 75% 85%, rgba(255,255,255,0.15), transparent),
     radial-gradient(1px 1px at 95% 10%, rgba(255,255,255,0.2), transparent);

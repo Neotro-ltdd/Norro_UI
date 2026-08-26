@@ -42,6 +42,8 @@ export const App: React.FC = () => {
   // ─── UI State ───────────────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [activeProjectId, setActiveProjectId] = useState<string>('');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isCreateProjectModalOpen, setIsCreateProjectModalOpen] = useState(false);
   const [selectedBOQProject, setSelectedBOQProject] = useState<Project | null>(null);
@@ -349,6 +351,9 @@ export const App: React.FC = () => {
         currentUser={currentUser}
         onOpenProfileModal={() => setIsProfileModalOpen(true)}
         onLogout={handleLogout}
+        onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
+        isSidebarCollapsed={isSidebarCollapsed}
+        onToggleSidebar={() => setIsSidebarCollapsed(prev => !prev)}
       />
 
       {/* Email Verification Banner */}
@@ -367,6 +372,10 @@ export const App: React.FC = () => {
           userCount={users.length}
           marketPriceCount={marketPrices.length}
           laborRateCount={laborRates.length}
+          isCollapsed={isSidebarCollapsed}
+          onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
+          isMobileOpen={isMobileSidebarOpen}
+          onCloseMobile={() => setIsMobileSidebarOpen(false)}
         />
 
         {/* Content Workspace Views */}

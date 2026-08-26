@@ -31,9 +31,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       confirmBg: 'bg-red-600 hover:bg-red-500 border-red-500/30',
     },
     warning: {
-      icon: <AlertTriangle className="w-6 h-6 text-amber-400" />,
-      iconBg: 'bg-amber-500/10 border-amber-500/20',
-      confirmBg: 'bg-amber-600 hover:bg-amber-500/100 border-amber-500/30',
+      icon: <AlertTriangle className="w-6 h-6 text-brand-400" />,
+      iconBg: 'bg-brand-500/10 border-brand-500/20',
+      confirmBg: 'bg-brand-600 hover:bg-brand-500/100 border-brand-500/30',
     },
     info: {
       icon: <Info className="w-6 h-6 text-brand-400" />,

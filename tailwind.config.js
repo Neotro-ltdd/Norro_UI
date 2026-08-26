@@ -9,54 +9,54 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#fef6e6',
-          100: '#fde8b8',
-          200: '#fcd98a',
-          300: '#fbc95c',
-          400: '#f9b92e',
-          500: '#F5A623',   // Norro QS Yellow/Orange Accent
-          600: '#d4891a',
-          700: '#a66b14',
-          800: '#784e0f',
-          900: '#4a3009',
-          950: '#2d1d05',
+          50: '#e6f7f1',
+          100: '#b3e8d8',
+          200: '#80d9bf',
+          300: '#4dcaa6',
+          400: '#5DCAA5',   // Lighter Teal — secondary highlights
+          500: '#1D9E75',   // Primary Teal — accent
+          600: '#178A63',   // Darker Teal
+          700: '#117050',
+          800: '#0b573d',
+          900: '#063d2a',
+          950: '#032418',
         },
         navy: {
-          50: '#e8ecf4',
-          100: '#c5cfe3',
-          200: '#9eafd0',
-          300: '#768fbd',
-          400: '#5777ae',
-          500: '#395FA0',
-          600: '#2d4d80',
-          700: '#223b60',
-          800: '#182940',
-          900: '#0A1628',   // Norro QS Primary Navy
-          950: '#050b14',
+          50: '#d9dee8',
+          100: '#b3bdce',
+          200: '#8d9cb4',
+          300: '#677b9a',
+          400: '#4b6386',
+          500: '#2f4b72',
+          600: '#263c5b',
+          700: '#1c2d44',
+          800: '#131e2d',
+          900: '#0B1220',   // Charcoal Primary — bluer, less generic
+          950: '#060910',
         },
         surface: {
-          DEFAULT: '#0d1b2a',
-          dark: '#080f1a',
-          light: '#112240',
-          card: '#0f1f35',
-          hover: '#152a45',
-          edge: '#1b3556',
+          DEFAULT: '#0e1726',
+          dark: '#0B1220',   // Bluer charcoal base
+          light: '#151f33',
+          card: '#111A2B',   // Card backgrounds
+          hover: '#182640',
+          edge: '#243352',
         },
       },
       fontFamily: {
         sans: ['Poppins', 'Montserrat', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glass': '0 4px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
-        'glow': '0 0 40px rgba(245, 166, 35, 0.12)',
-        'glow-lg': '0 0 80px rgba(245, 166, 35, 0.18)',
-        'card': '0 4px 24px rgba(0, 0, 0, 0.3)',
-        'card-hover': '0 8px 40px rgba(245, 166, 35, 0.1)',
+        'glass': '0 4px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+        'glow': '0 0 40px rgba(29, 158, 117, 0.12)',
+        'glow-lg': '0 0 80px rgba(29, 158, 117, 0.18)',
+        'card': '0 4px 24px rgba(0, 0, 0, 0.35)',
+        'card-hover': '0 8px 40px rgba(29, 158, 117, 0.1)',
       },
       backgroundImage: {
-        'dark-gradient': 'linear-gradient(135deg, #080f1a 0%, #0d1b2a 40%, #0a1628 70%, #060c14 100%)',
-        'card-gradient': 'linear-gradient(135deg, rgba(15, 31, 53, 0.8) 0%, rgba(13, 27, 42, 0.6) 100%)',
-        'glow-radial': 'radial-gradient(ellipse at 50% 30%, rgba(245, 166, 35, 0.06) 0%, transparent 70%)',
+        'dark-gradient': 'linear-gradient(135deg, #0B1220 0%, #0e1726 40%, #0B1220 70%, #080d16 100%)',
+        'card-gradient': 'linear-gradient(135deg, rgba(17, 26, 43, 0.8) 0%, rgba(14, 23, 38, 0.6) 100%)',
+        'glow-radial': 'radial-gradient(ellipse at 50% 30%, rgba(29, 158, 117, 0.06) 0%, transparent 70%)',
       },
       animation: {
         'twinkle': 'twinkle 4s ease-in-out infinite',
