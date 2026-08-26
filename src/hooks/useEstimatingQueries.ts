@@ -23,11 +23,14 @@ export const QUERY_KEYS = {
   USER_LOGS: ['userActivityLogs'] as const,
 } as const;
 
+const hasAuthToken = (): boolean => typeof window !== 'undefined' && !!localStorage.getItem('norro_auth_token');
+
 // ─── Projects ───────────────────────────────────────────────────────────────
 export function useProjectsQuery() {
   return useQuery<Project[]>({
     queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjectsApi,
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 2, // 2 minutes
   });
 }
@@ -50,7 +53,7 @@ export function useTakingOffItemsQuery(projectId: string | undefined) {
       if (!projectId) return [];
       return fetchTakingOffItemsApi(projectId);
     },
-    enabled: !!projectId,
+    enabled: !!projectId && hasAuthToken(),
     staleTime: 1000 * 60 * 2, // 2 minutes
   });
 }
@@ -71,6 +74,7 @@ export function useMarketPricesQuery() {
   return useQuery<MarketPriceItem[]>({
     queryKey: QUERY_KEYS.MARKET_PRICES,
     queryFn: () => fetchMarketPricesApi(),
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 10, // 10 minutes
   });
 }
@@ -80,6 +84,7 @@ export function useLaborRatesQuery() {
   return useQuery<LaborRateItem[]>({
     queryKey: QUERY_KEYS.LABOR_RATES,
     queryFn: fetchLaborRatesApi,
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 10, // 10 minutes
   });
 }
@@ -89,6 +94,7 @@ export function useItemCatalogQuery() {
   return useQuery<ItemCatalogEntry[]>({
     queryKey: QUERY_KEYS.ITEM_CATALOG,
     queryFn: () => fetchItemCatalogApi(),
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 10, // 10 minutes
   });
 }
@@ -119,6 +125,7 @@ export function useUsersQuery() {
   return useQuery<UserApiDto[]>({
     queryKey: QUERY_KEYS.USERS,
     queryFn: fetchUsersApi,
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 }
@@ -128,6 +135,7 @@ export function useUserActivityLogsQuery() {
   return useQuery<UserActivityLogApiDto[]>({
     queryKey: QUERY_KEYS.USER_LOGS,
     queryFn: fetchUserActivityLogsApi,
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 2, // 2 minutes
   });
 }
@@ -139,6 +147,7 @@ export function useReportsSummaryQuery() {
   return useQuery<ReportsSummaryResponse>({
     queryKey: ['reportsSummary'] as const,
     queryFn: fetchReportsSummaryApi,
+    enabled: hasAuthToken(),
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 }

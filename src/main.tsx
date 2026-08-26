@@ -8,8 +8,13 @@ import './index.css';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: true, // Revalidate on tab focus (was incorrectly false)
-      retry: 1,
+      refetchOnWindowFocus: true,
+      retry: (failureCount, error: any) => {
+        if (error?.response?.status === 401 || error?.response?.status === 403) {
+          return false;
+        }
+        return failureCount < 1;
+      },
       staleTime: 1000 * 60 * 2, // 2 minutes default stale time
     },
   },
