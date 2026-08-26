@@ -12,16 +12,18 @@ import { BarBendingSchedulePage } from './components/BarBendingSchedulePage';
 import { UserManagementPage } from './components/UserManagementPage';
 import { ReportsPage } from './components/ReportsPage';
 import { AuthScreen } from './components/AuthScreen';
+import { EmailVerificationBanner } from './components/EmailVerificationBanner';
 import { UserProfileModal } from './components/UserProfileModal';
 import { DashboardPage } from './components/DashboardPage';
 import { CreateProjectModal } from './components/CreateProjectModal';
 import { BOQTemplateModal } from './components/BOQTemplateModal';
 import { Project, TakingOffItem, MarketPriceItem, LaborRateItem } from './types/takingOff';
 import { User, UserActivityLog, UserRole, Department, UserStatus, ROLE_PERMISSIONS_PRESETS } from './types/user';
-import { logoutApi, getMeApi } from './api/authApi';
-import { createTakingOffItemApi } from './api/projectsApi';
+import { logoutApi } from './api/authApi';
+import { createTakingOffItemApi, updateProjectApi, deleteProjectApi } from './api/projectsApi';
 import { createUserApi, updateUserApi, toggleUserStatusApi, createUserActivityLogApi } from './api/usersApi';
 import { 
+  useSessionQuery,
   useProjectsQuery, 
   useMarketPricesQuery, 
   useLaborRatesQuery,
@@ -32,8 +34,10 @@ import {
 import { ShieldAlert, Loader2 } from 'lucide-react';
 
 export const App: React.FC = () => {
-  // ─── Auth State ─────────────────────────────────────────────────────────
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  // ─── Auth State (React Query) ──────────────────────────────────────────
+  const sessionQuery = useSessionQuery();
+  const currentUser = sessionQuery.data ?? null;
+  const isRestoringSession = sessionQuery.isLoading;
 
   // ─── UI State ───────────────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState<string>('dashboard');
@@ -41,7 +45,6 @@ export const App: React.FC = () => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isCreateProjectModalOpen, setIsCreateProjectModalOpen] = useState(false);
   const [selectedBOQProject, setSelectedBOQProject] = useState<Project | null>(null);
-  const [isRestoringSession, setIsRestoringSession] = useState(!!localStorage.getItem('norro_auth_token'));
 
   // ─── React Query: Fetch all data once at the top level ──────────────────
   const projectsQuery = useProjectsQuery();
@@ -99,58 +102,7 @@ export const App: React.FC = () => {
     }));
   }, [logsQuery.data]);
 
-  // ─── Restore session on mount ───────────────────────────────────────────
-  useEffect(() => {
-    const token = localStorage.getItem('norro_auth_token');
-    if (!token) {
-      setIsRestoringSession(false);
-      return;
-    }
-    if (currentUser) {
-      setIsRestoringSession(false);
-      return;
-    }
-
-    const restoreUserSession = async () => {
-      try {
-        const res = await getMeApi();
-        if (res.data) {
-          const profile = res.data as any;
-          const firstName = profile.firstName || profile.fullName?.split(' ')[0] || 'Quantity';
-          const lastName = profile.lastName || profile.fullName?.split(' ').slice(1).join(' ') || 'Surveyor';
-          const fullName = profile.fullName || `${firstName} ${lastName}`.trim();
-          const userRole = (profile.role as any) || 'Quantity Surveyor';
-
-          const restoredUser: User = {
-            id: profile.id || 'usr-restored',
-            userCode: 'USR-QS-10',
-            fullName: fullName,
-            email: profile.email,
-            phone: profile.phoneNumber || '+234 800 000 0000',
-            jobTitle: 'Quantity Surveyor',
-            role: userRole,
-            department: 'Commercial & Cost Management',
-            avatarUrl: profile.avatarUrl || '',
-            status: 'Active',
-            authProvider: 'Local Account (Password)',
-            assignedProjectIds: [],
-            mfaEnabled: true,
-            permissions: ROLE_PERMISSIONS_PRESETS[userRole as UserRole] || ROLE_PERMISSIONS_PRESETS['Quantity Surveyor'],
-            lastLogin: new Date().toISOString(),
-            createdAt: new Date().toISOString()
-          };
-          setCurrentUser(restoredUser);
-        }
-      } catch (err) {
-        console.warn('Failed to restore user session:', err);
-        localStorage.removeItem('norro_auth_token');
-      } finally {
-        setIsRestoringSession(false);
-      }
-    };
-
-    restoreUserSession();
-  }, [currentUser]);
+  // Session is managed by useSessionQuery — no useEffect needed.
 
   // ─── Derived data ───────────────────────────────────────────────────────
   const isAdmin = currentUser?.role === 'SystemAdministrator' || 
@@ -190,7 +142,8 @@ export const App: React.FC = () => {
     } catch (e) {
       console.error('Logout error:', e);
     }
-    setCurrentUser(null);
+    localStorage.removeItem('norro_auth_token');
+    sessionQuery.refetch(); // triggers 401 → clears query data → shows login
     setActiveTab('dashboard');
     queryClient.clear();
   };
@@ -212,6 +165,53 @@ export const App: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['userActivityLogs'] });
     } catch (err) {
       console.warn('Failed to persist project activity log:', err);
+    }
+  };
+
+  const handleUpdateProject = async (id: string, payload: any) => {
+    try {
+      const updated = await updateProjectApi(id, payload);
+      if (updated) {
+        queryClient.invalidateQueries({ queryKey: ['projects'] });
+        if (currentUser) {
+          await createUserActivityLogApi({
+            userId: currentUser.id,
+            userName: currentUser.fullName,
+            userRole: currentUser.role,
+            action: `Updated Construction Project: ${payload.name || id}`,
+            module: 'Taking-Off',
+            ipAddress: '127.0.0.1'
+          });
+          queryClient.invalidateQueries({ queryKey: ['userActivityLogs'] });
+        }
+      }
+    } catch (err) {
+      console.error('Failed to update project via API:', err);
+    }
+  };
+
+  const handleDeleteProject = async (id: string) => {
+    try {
+      const success = await deleteProjectApi(id);
+      if (success) {
+        queryClient.invalidateQueries({ queryKey: ['projects'] });
+        if (activeProjectId === id) {
+          setActiveProjectId('');
+        }
+        if (currentUser) {
+          await createUserActivityLogApi({
+            userId: currentUser.id,
+            userName: currentUser.fullName,
+            userRole: currentUser.role,
+            action: `Soft-Deleted Construction Project ID ${id}`,
+            module: 'Taking-Off',
+            ipAddress: '127.0.0.1'
+          });
+          queryClient.invalidateQueries({ queryKey: ['userActivityLogs'] });
+        }
+      }
+    } catch (err) {
+      console.error('Failed to delete project via API:', err);
     }
   };
 
@@ -245,7 +245,7 @@ export const App: React.FC = () => {
   const handleUpdateProfile = (updatedFields: Partial<User>) => {
     if (!currentUser) return;
     const updated = { ...currentUser, ...updatedFields };
-    setCurrentUser(updated);
+    queryClient.setQueryData(['session'], updated);
     queryClient.invalidateQueries({ queryKey: ['users'] });
   };
 
@@ -329,12 +329,10 @@ export const App: React.FC = () => {
   }
 
   if (!currentUser) {
-    return (
-      <AuthScreen 
-        onLoginSuccess={(user) => {
-          setCurrentUser(user);
+    return (        <AuthScreen 
+        onLoginSuccess={(_user) => {
+          sessionQuery.refetch(); // refetch /me with the new token
           setActiveTab('dashboard');
-          window.location.reload();
         }} 
       />
     );
@@ -352,6 +350,11 @@ export const App: React.FC = () => {
         onOpenProfileModal={() => setIsProfileModalOpen(true)}
         onLogout={handleLogout}
       />
+
+      {/* Email Verification Banner */}
+      {currentUser?.isEmailVerified === false && (
+        <EmailVerificationBanner email={currentUser.email} />
+      )}
 
       {/* Main Layout Grid */}
       <div className="flex-1 flex overflow-hidden relative">
@@ -400,6 +403,8 @@ export const App: React.FC = () => {
                 );
               }}
               onOpenCreateProjectModal={() => setIsCreateProjectModalOpen(true)}
+              onUpdateProject={handleUpdateProject}
+              onDeleteProject={handleDeleteProject}
               onNavigateTab={(tab) => setActiveTab(tab)}
               activeProjectId={activeProjectId}
               setActiveProjectId={setActiveProjectId}

@@ -1,14 +1,18 @@
+import { useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Project, TakingOffItem, MarketPriceItem, LaborRateItem } from '../types/takingOff';
 import { ItemCatalogEntry } from '../types/itemCatalog';
+import { User, UserRole, Department, ROLE_PERMISSIONS_PRESETS } from '../types/user';
 import { fetchProjectsApi, createProjectApi, fetchTakingOffItemsApi, createTakingOffItemApi, CreateProjectPayload, CreateTakingOffPayload } from '../api/projectsApi';
 import { fetchMarketPricesApi } from '../api/marketPricesApi';
 import { fetchLaborRatesApi } from '../api/laborRatesApi';
-import { fetchItemCatalogApi } from '../api/itemCatalogApi';
+import { fetchItemCatalogApi, updateItemCatalogEntryApi, deleteItemCatalogEntryApi } from '../api/itemCatalogApi';
 import { fetchUsersApi, fetchUserActivityLogsApi, UserApiDto, UserActivityLogApiDto } from '../api/usersApi';
+import { getMeApi, resendVerificationApi } from '../api/authApi';
 
 // ─── Query Keys Registry ────────────────────────────────────────────────────
 export const QUERY_KEYS = {
+  SESSION: ['session'] as const,
   PROJECTS: ['projects'] as const,
   TAKING_OFF_ITEMS: (projectId: string) => ['takingOffItems', projectId] as const,
   ALL_TAKING_OFF_ITEMS: ['takingOffItems'] as const,
@@ -89,6 +93,27 @@ export function useItemCatalogQuery() {
   });
 }
 
+export function useUpdateItemCatalogMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, entry }: { id: string; entry: Partial<ItemCatalogEntry> }) =>
+      updateItemCatalogEntryApi(id, entry),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ITEM_CATALOG });
+    },
+  });
+}
+
+export function useDeleteItemCatalogMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deleteItemCatalogEntryApi(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ITEM_CATALOG });
+    },
+  });
+}
+
 // ─── Users ──────────────────────────────────────────────────────────────────
 export function useUsersQuery() {
   return useQuery<UserApiDto[]>({
@@ -115,5 +140,62 @@ export function useReportsSummaryQuery() {
     queryKey: ['reportsSummary'] as const,
     queryFn: fetchReportsSummaryApi,
     staleTime: 1000 * 60 * 5, // 5 minutes
+  });
+}
+
+// ─── Session / Auth ─────────────────────────────────────────────────────────
+// Calls GET /api/auth/me on app load to validate the JWT and fetch the profile.
+// Returns a fully mapped User object derived from the server response.
+export function useSessionQuery() {
+  const token = typeof window !== 'undefined' ? localStorage.getItem('norro_auth_token') : null;
+
+  const query = useQuery({
+    queryKey: QUERY_KEYS.SESSION,
+    queryFn: async () => {
+      const res = await getMeApi();
+      const profile = res.data as any;
+      if (!profile) throw new Error('No profile data');
+
+      const firstName = profile.firstName || profile.fullName?.split(' ')[0] || 'Quantity';
+      const lastName = profile.lastName || profile.fullName?.split(' ').slice(1).join(' ') || 'Surveyor';
+      const fullName = profile.fullName || `${firstName} ${lastName}`.trim();
+      const userRole = (profile.role as UserRole) || 'Quantity Surveyor';
+
+      const user: User = {
+        id: profile.id || '',
+        userCode: `USR-${(profile.id || '').substring(0, 8).toUpperCase()}`,
+        fullName,
+        email: profile.email,
+        phone: profile.phoneNumber || '',
+        jobTitle: userRole === 'SystemAdministrator' ? 'System Administrator' : 'Quantity Surveyor',
+        role: userRole,
+        department: (userRole === 'SystemAdministrator' ? 'Executive Leadership' : 'Commercial & Cost Management') as Department,
+        avatarUrl: profile.avatarUrl || '',
+        status: 'Active',
+        authProvider: 'Local Account (Password)',
+        assignedProjectIds: [],
+        mfaEnabled: true,
+        permissions: ROLE_PERMISSIONS_PRESETS[userRole] || ROLE_PERMISSIONS_PRESETS['Quantity Surveyor'],
+        lastLogin: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        isEmailVerified: profile.isEmailVerified ?? true,
+      };
+
+      return user;
+    },
+    enabled: !!token,
+    staleTime: 1000 * 60 * 5, // 5 minutes — revalidate session periodically
+    refetchOnWindowFocus: true, // revalidate when user returns to tab
+    retry: false, // don't retry on 401 — just fail
+    meta: { onError: () => { localStorage.removeItem('norro_auth_token'); } },
+  });
+
+  return query;
+}
+
+// ─── Resend Email Verification ─────────────────────────────────────────────
+export function useResendVerificationMutation() {
+  return useMutation({
+    mutationFn: (email: string) => resendVerificationApi(email),
   });
 }

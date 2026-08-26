@@ -50,6 +50,7 @@ export interface User {
   avatarUrl?: string;
   lastLogin: string;
   createdAt: string;
+  isEmailVerified?: boolean;     // Email verification status from server
 }
 
 export interface UserActivityLog {

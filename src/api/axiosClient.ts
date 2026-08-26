@@ -7,7 +7,7 @@ export interface ApiResponseEnvelope<T> {
 }
 
 export const axiosClient = axios.create({
-  baseURL: 'http://localhost:5139/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'https://norroapi.runasp.net/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

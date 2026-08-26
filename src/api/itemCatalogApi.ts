@@ -73,3 +73,49 @@ export const createItemCatalogEntryApi = async (entry: Partial<ItemCatalogEntry>
   }
   return null;
 };
+
+export const updateItemCatalogEntryApi = async (id: string, entry: Partial<ItemCatalogEntry>): Promise<ItemCatalogEntry | null> => {
+  try {
+    const payload = {
+      itemCode: entry.code,
+      description: entry.standardDescription || entry.title,
+      element: entry.element,
+      unit: entry.defaultUnit,
+      boqSection: entry.boqSection,
+      defaultClassification: entry.code
+    };
+    const response = await axiosClient.put<ApiResponseEnvelope<ItemCatalogApiDto>>(`/item-catalog/${id}`, payload);
+    if (response.data?.success && response.data?.data) {
+      const e = response.data.data;
+      return {
+        id: e.id,
+        code: e.itemCode,
+        boqSection: (e.boqSection || 'Bill 4: Superstructure') as BOQSection,
+        subCategory: e.element || 'General',
+        element: (e.element || 'Blockwork') as ElementType,
+        title: e.description?.slice(0, 40) || 'Work Item',
+        standardDescription: e.description,
+        defaultUnit: (e.unit || 'm²') as MeasurementUnit,
+        categoryTags: [e.element || 'Work', e.itemCode || 'NRM2'],
+        isCustom: true,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+    return null;
+  } catch (error) {
+    console.error('Failed to update catalog entry:', error);
+    return null;
+  }
+};
+
+export const deleteItemCatalogEntryApi = async (id: string): Promise<boolean> => {
+  try {
+    const response = await axiosClient.delete<ApiResponseEnvelope<any>>(`/item-catalog/${id}`);
+    return response.data?.success ?? false;
+  } catch (error) {
+    console.error('Failed to delete catalog entry:', error);
+    return false;
+  }
+};
+

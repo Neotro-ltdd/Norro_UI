@@ -39,6 +39,29 @@ export interface CreateUserPayload {
   role: string;
 }
 
+export const fetchCurrentUserProfileApi = async (): Promise<UserApiDto | null> => {
+  try {
+    const response = await axiosClient.get<ApiResponseEnvelope<any>>('/auth/me');
+    if (response.data?.success && response.data?.data) {
+      const d = response.data.data;
+      return {
+        id: d.id,
+        firstName: d.firstName || '',
+        lastName: d.lastName || '',
+        email: d.email || '',
+        role: d.role || 'QuantitySurveyor',
+        tenantId: d.tenantId || '',
+        avatarUrl: d.avatarUrl || '',
+        lockoutEnabled: false
+      };
+    }
+    return null;
+  } catch (error) {
+    console.error('Failed to fetch current user profile via /auth/me:', error);
+    return null;
+  }
+};
+
 export const updateUserProfileApi = async (payload: UpdateProfilePayload): Promise<any> => {
   const response = await axiosClient.put<ApiResponseEnvelope<any>>('/users/profile', payload);
   return response.data.data;

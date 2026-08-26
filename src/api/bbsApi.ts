@@ -21,9 +21,14 @@ export interface CreateBbsItemRequest {
 
 export const fetchBbsItemsApi = async (projectId: string): Promise<BarBendingScheduleItem[]> => {
   try {
-    const response = await axiosClient.get<ApiResponseEnvelope<BarBendingScheduleItem[]>>(`/projects/${projectId}/bbs`);
-    if (response.data?.success && Array.isArray(response.data?.data)) {
-      return response.data.data;
+    const response = await axiosClient.get<ApiResponseEnvelope<any>>(`/projects/${projectId}/bbs`);
+    if (response.data?.success && response.data?.data) {
+      if (Array.isArray(response.data.data)) {
+        return response.data.data;
+      }
+      if (Array.isArray(response.data.data.items)) {
+        return response.data.data.items;
+      }
     }
     return [];
   } catch (error) {
@@ -54,3 +59,17 @@ export const deleteBbsItemApi = async (projectId: string, id: string): Promise<b
     return false;
   }
 };
+
+export const fetchCuttingOptimizationHistoryApi = async (projectId: string): Promise<any[]> => {
+  try {
+    const response = await axiosClient.get<ApiResponseEnvelope<any[]>>(`/projects/${projectId}/bbs/optimize/history`);
+    if (response.data?.success && Array.isArray(response.data?.data)) {
+      return response.data.data;
+    }
+    return [];
+  } catch (error) {
+    console.error('Failed to fetch cutting optimization history:', error);
+    return [];
+  }
+};
+

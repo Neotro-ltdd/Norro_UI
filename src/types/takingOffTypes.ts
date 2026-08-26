@@ -238,7 +238,7 @@ export interface Project {
   location: string;
   startDate: string;
   completionDate: string;
-  status: 'Active' | 'Planning' | 'Completed' | 'On Hold';
+  status: 'Active' | 'Planning' | 'Completed' | 'On Hold' | 'Archived';
   budget: number;
   description: string;
   createdByUserId?: string;

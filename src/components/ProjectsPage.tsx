@@ -24,7 +24,11 @@ import {
   Filter,
   Eye,
   EyeOff,
-  CheckCircle2
+  CheckCircle2,
+  Pencil,
+  Trash2,
+  X,
+  Save
 } from 'lucide-react';
 import { 
   Project, 
@@ -45,8 +49,6 @@ import { BOQTemplateModal } from './BOQTemplateModal';
 import { MaterialScheduleModal } from './MaterialScheduleModal';
 import { downloadProjectScheduleApi } from '../api/projectsApi';
 
-
-
 interface ProjectsPageProps {
   projects: Project[];
   items: TakingOffItem[];
@@ -57,6 +59,8 @@ interface ProjectsPageProps {
   onDuplicateItem: (item: TakingOffItem) => void;
   onUpdateProjectDrawings?: (projectId: string, drawings: ProjectDrawing[]) => void;
   onOpenCreateProjectModal?: () => void;
+  onUpdateProject?: (id: string, payload: any) => Promise<void>;
+  onDeleteProject?: (id: string) => Promise<void>;
   activeProjectId?: string;
   setActiveProjectId?: (id: string) => void;
   onRefreshProjects?: () => void;
@@ -74,6 +78,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   onDuplicateItem,
   onUpdateProjectDrawings,
   onOpenCreateProjectModal,
+  onUpdateProject,
+  onDeleteProject,
   activeProjectId,
   setActiveProjectId,
   onRefreshProjects,
@@ -95,6 +101,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const [activePreviewSchedule, setActivePreviewSchedule] = useState<'material' | 'project' | 'procurement' | null>(null);
   const [downloadNotification, setDownloadNotification] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; description: string } | null>(null);
+  const [projectToEdit, setProjectToEdit] = useState<Project | null>(null);
+  const [deleteProjectTarget, setDeleteProjectTarget] = useState<Project | null>(null);
 
   // Category Filtering States
   const [hideUnmeasuredCategories, setHideUnmeasuredCategories] = useState<boolean>(true);
@@ -237,18 +245,36 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     className="glass-card rounded-3xl hover:-translate-y-1 overflow-hidden flex flex-col justify-between group"
                   >
                     <div className="p-6 space-y-4">
-                      {/* Header: Code & Status */}
+                      {/* Header: Code & Status & Actions */}
                       <div className="flex items-center justify-between">
                         <span className="px-2.5 py-1 bg-surface-dark/60 text-brand-400 font-mono font-bold text-[11px] rounded-lg border border-surface-edge/30">
                           {proj.projectCode}
                         </span>
-                        <span className={`px-3 py-1 text-[10px] font-extrabold rounded-full ${
-                          proj.status === 'Active' ? 'bg-brand-500/15 text-brand-400 border border-brand-500/20' :
-                          proj.status === 'Planning' ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20' :
-                          'bg-surface-edge/20 text-white/40'
-                        }`}>
-                          {proj.status}
-                        </span>
+                        <div className="flex items-center space-x-2">
+                          <span className={`px-2.5 py-0.5 text-[10px] font-extrabold rounded-full ${
+                            proj.status === 'Active' ? 'bg-brand-500/15 text-brand-400 border border-brand-500/20' :
+                            proj.status === 'Planning' ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20' :
+                            'bg-surface-edge/20 text-white/40'
+                          }`}>
+                            {proj.status}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); setProjectToEdit(proj); }}
+                            className="p-1 text-white/40 hover:text-brand-400 rounded-lg hover:bg-surface-dark/60 transition-all"
+                            title="Edit Project"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); setDeleteProjectTarget(proj); }}
+                            className="p-1 text-white/40 hover:text-rose-400 rounded-lg hover:bg-surface-dark/60 transition-all"
+                            title="Delete Project"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
 
                       {/* Name & Client */}
@@ -345,6 +371,26 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setProjectToEdit(selectedProject)}
+                  className="px-3.5 py-2.5 bg-surface-card/60 hover:bg-surface-hover text-white/80 font-bold text-xs rounded-xl border border-surface-edge/30 flex items-center space-x-1.5 transition-all"
+                  title="Edit Project Details"
+                >
+                  <Pencil className="w-4 h-4 text-brand-400" />
+                  <span>Edit Details</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setDeleteProjectTarget(selectedProject)}
+                  className="px-3.5 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-xs rounded-xl border border-rose-500/20 flex items-center space-x-1.5 transition-all"
+                  title="Delete Project"
+                >
+                  <Trash2 className="w-4 h-4 text-rose-400" />
+                  <span>Delete</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setDrawingModalProjectId(selectedProject.id)}
@@ -744,7 +790,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         />
       )}
 
-      {/* Delete Confirmation Dialog */}
+      {/* Delete Taking-Off Item Confirmation Dialog */}
       <ConfirmDialog
         isOpen={!!deleteTarget}
         title="Delete Take-Off Item"
@@ -759,6 +805,183 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         }}
         onCancel={() => setDeleteTarget(null)}
       />
+
+      {/* Delete Construction Project Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={!!deleteProjectTarget}
+        title="Delete Construction Project"
+        message={`Are you sure you want to delete project "${deleteProjectTarget?.name || 'this project'}" (${deleteProjectTarget?.projectCode})? All associated take-off sheets, drawings, and BOQ estimates will be soft-deleted.`}
+        confirmLabel="Delete Project"
+        variant="danger"
+        onConfirm={async () => {
+          if (deleteProjectTarget && onDeleteProject) {
+            await onDeleteProject(deleteProjectTarget.id);
+            if (selectedProjectId === deleteProjectTarget.id) {
+              setSelectedProjectId(null);
+            }
+            setDeleteProjectTarget(null);
+          }
+        }}
+        onCancel={() => setDeleteProjectTarget(null)}
+      />
+
+      {/* Edit Construction Project Modal */}
+      {projectToEdit && (
+        <EditProjectModal
+          project={projectToEdit}
+          onClose={() => setProjectToEdit(null)}
+          onSave={async (updatedPayload) => {
+            if (onUpdateProject) {
+              await onUpdateProject(projectToEdit.id, updatedPayload);
+            }
+            setProjectToEdit(null);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+interface EditProjectModalProps {
+  project: Project;
+  onClose: () => void;
+  onSave: (payload: any) => Promise<void>;
+}
+
+const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, onClose, onSave }) => {
+  const [formData, setFormData] = useState({
+    name: project.name || '',
+    clientName: project.clientName || '',
+    location: project.location || '',
+    budget: project.budget || 0,
+    status: project.status || 'Active',
+    description: project.description || '',
+    startDate: project.startDate || new Date().toISOString().split('T')[0],
+    completionDate: project.completionDate || new Date().toISOString().split('T')[0]
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      await onSave(formData);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+      <div className="bg-surface-card rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 border border-surface-edge/20 font-sans text-white">
+        <div className="flex items-center justify-between border-b border-surface-edge/20 pb-3">
+          <div className="flex items-center space-x-2.5">
+            <div className="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400">
+              <Pencil className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-black text-white text-base">Edit Project Metadata</h3>
+              <p className="text-xs text-white/40 font-semibold">{project.projectCode}</p>
+            </div>
+          </div>
+          <button onClick={onClose} className="p-1.5 text-white/30 hover:text-white/50 rounded-lg">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold text-white/70 mb-1">Project Name *</label>
+            <input
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-white/70 mb-1">Client Name *</label>
+              <input
+                type="text"
+                required
+                value={formData.clientName}
+                onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
+                className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-white/70 mb-1">Status</label>
+              <select
+                value={formData.status}
+                onChange={(e) => setFormData({ ...formData, status: e.target.value as typeof formData.status })}
+                className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+              >
+                <option value="Active">Active</option>
+                <option value="Planning">Planning</option>
+                <option value="Completed">Completed</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-white/70 mb-1">Location *</label>
+              <input
+                type="text"
+                required
+                value={formData.location}
+                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-white/70 mb-1">Budget (₦) *</label>
+              <input
+                type="number"
+                required
+                min="0"
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: parseFloat(e.target.value) || 0 })}
+                className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-white/70 mb-1">Description</label>
+            <textarea
+              rows={3}
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              className="w-full px-3 py-2 bg-surface-dark border border-surface-edge/30 rounded-xl text-xs text-white font-semibold focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-surface-edge/20">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 text-xs font-bold text-white/60 hover:text-white"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-primary flex items-center space-x-1.5"
+            >
+              <Save className="w-4 h-4" />
+              <span>{isSubmitting ? 'Saving Changes...' : 'Save Project Details'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norro QS — Email Template Preview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    h1 span { color: #e67e22; }
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid #334155;
+      background: #1e293b;
+      color: #94a3b8;
+      transition: all 0.2s;
+    }
+    .controls button:hover { border-color: #475569; color: #e2e8f0; }
+    .controls button.active {
+      background: #e67e22;
+      color: #fff;
+      border-color: #e67e22;
+    }
+
+    /* Preview container */
+    .preview-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+    .preview-frame {
+      width: 640px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+
+    /* Fake email header */
+    .email-header {
+      background: #f1f5f9;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .email-header .field {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .email-header .label {
+      color: #64748b;
+      font-weight: 600;
+      min-width: 70px;
+    }
+    .email-header .value {
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .email-header .value.subject {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    /* Email body */
+    .email-body {
+      padding: 32px 40px;
+      background: #fff;
+    }
+
+    /* Hidden sections */
+    .email-variant { display: none; }
+    .email-variant.active { display: block; }
+
+    /* Metadata footer */
+    .meta {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: #475569;
+    }
+    .meta code {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e67e22;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 16px; }
+      .preview-frame { width: 100%; }
+      .email-body { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>NORRO <span>QS</span></h1>
+  <p class="subtitle">Email Verification Template Preview</p>
+
+  <!-- Variant Switcher -->
+  <div class="controls">
+    <button class="active" onclick="showVariant('register')">① Registration</button>
+    <button onclick="showVariant('login')">② Login (Unverified)</button>
+    <button onclick="showVariant('resend')">③ Resend Code</button>
+  </div>
+
+  <!-- Preview Frame -->
+  <div class="preview-wrapper">
+    <div class="preview-frame">
+
+      <!-- ═══ REGISTER VARIANT ═══ -->
+      <div id="variant-register" class="email-variant active">
+        <div class="email-header">
+          <div class="field">
+            <span class="label">From:</span>
+            <span class="value">Norro QS Platform &lt;noreply@norroqs.com&gt;</span>
+          </div>
+          <div class="field">
+            <span class="label">To:</span>
+            <span class="value">john@acme.com</span>
+          </div>
+          <div class="field">
+            <span class="label">Subject:</span>
+            <span class="value subject">Norro QS - Verify Your Email Address</span>
+          </div>
+        </div>
+        <div class="email-body">
+          <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #1e3a5f;">Welcome to Norro QS, John!</h2>
+            <p>Your email verification code is:</p>
+            <div style="background: #f8f9fa; border: 2px solid #e67e22; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
+              <span style="font-size: 32px; font-weight: bold; color: #e67e22; letter-spacing: 8px;">482917</span>
+            </div>
+            <p style="color: #666;">This code expires in <strong>15 minutes</strong>.</p>
+            <p style="color: #999; font-size: 12px;">If you did not create an account on Norro QS, please ignore this email.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LOGIN (UNVERIFIED) VARIANT ═══ -->
+      <div id="variant-login" class="email-variant">
+        <div class="email-header">
+          <div class="field">
+            <span class="label">From:</span>
+            <span class="value">Norro QS Platform &lt;noreply@norroqs.com&gt;</span>
+          </div>
+          <div class="field">
+            <span class="label">To:</span>
+            <span class="value">john@acme.com</span>
+          </div>
+          <div class="field">
+            <span class="label">Subject:</span>
+            <span class="value subject">Norro QS - Email Verification</span>
+          </div>
+        </div>
+        <div class="email-body">
+          <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #1e3a5f;">Norro QS - Email Verification</h2>
+            <p>Hello John,</p>
+            <p>Your email address has not been verified yet. Here is your verification code:</p>
+            <div style="background: #f8f9fa; border: 2px solid #e67e22; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
+              <span style="font-size: 32px; font-weight: bold; color: #e67e22; letter-spacing: 8px;">739205</span>
+            </div>
+            <p style="color: #666;">This code expires in <strong>15 minutes</strong>.</p>
+            <p style="color: #999; font-size: 12px;">If you did not create this account, please ignore this email.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ RESEND VARIANT ═══ -->
+      <div id="variant-resend" class="email-variant">
+        <div class="email-header">
+          <div class="field">
+            <span class="label">From:</span>
+            <span class="value">Norro QS Platform &lt;noreply@norroqs.com&gt;</span>
+          </div>
+          <div class="field">
+            <span class="label">To:</span>
+            <span class="value">john@acme.com</span>
+          </div>
+          <div class="field">
+            <span class="label">Subject:</span>
+            <span class="value subject">Norro QS - Verify Your Email Address</span>
+          </div>
+        </div>
+        <div class="email-body">
+          <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #1e3a5f;">Norro QS - Email Verification</h2>
+            <p>Hello John,</p>
+            <p>Here is your new verification code:</p>
+            <div style="background: #f8f9fa; border: 2px solid #e67e22; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
+              <span style="font-size: 32px; font-weight: bold; color: #e67e22; letter-spacing: 8px;">516840</span>
+            </div>
+            <p style="color: #666;">This code expires in <strong>15 minutes</strong>.</p>
+            <p style="color: #999; font-size: 12px;">If you did not create this account, please ignore this email.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Source Info -->
+  <div class="meta">
+    <p>Templates defined in: <code>Register.cs</code>, <code>Login.cs</code>, <code>ResendVerification.cs</code></p>
+    <p style="margin-top: 4px;">Sent via <code>IEmailService</code> → SMTP (Gmail App Password)</p>
+  </div>
+
+  <script>
+    function showVariant(name) {
+      document.querySelectorAll('.email-variant').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.controls button').forEach(el => el.classList.remove('active'));
+      document.getElementById('variant-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

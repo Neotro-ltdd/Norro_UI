@@ -11,11 +11,14 @@ import {
   ChevronRight,
   Sparkles,
   Zap,
-  Loader2
+  Loader2,
+  Pencil,
+  Trash2
 } from 'lucide-react';
 import { ElementType, MeasurementUnit } from '../types/takingOff';
 import { ItemCatalogEntry } from '../types/itemCatalog';
 import { fetchItemCatalogApi, createItemCatalogEntryApi } from '../api/itemCatalogApi';
+import { useUpdateItemCatalogMutation, useDeleteItemCatalogMutation } from '../hooks/useEstimatingQueries';
 
 
 interface ItemCatalogPageProps {
@@ -47,6 +50,10 @@ export const ItemCatalogPage: React.FC<ItemCatalogPageProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedElement, setSelectedElement] = useState<string>('All');
   
+  // React Query Mutations
+  const updateMutation = useUpdateItemCatalogMutation();
+  const deleteMutation = useDeleteItemCatalogMutation();
+
   // Create Modal State
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [newEntry, setNewEntry] = useState<Partial<ItemCatalogEntry>>({
@@ -210,7 +217,7 @@ export const ItemCatalogPage: React.FC<ItemCatalogPageProps> = ({
                 <th className="py-3.5 px-4">Element Category</th>
                 <th className="py-3.5 px-4">Unit</th>
                 <th className="py-3.5 px-4">BOQ Section</th>
-                <th className="py-3.5 px-4">Standard Standard Standard</th>
+                <th className="py-3.5 px-4">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-surface-edge/20 bg-surface-card">
@@ -250,12 +257,38 @@ export const ItemCatalogPage: React.FC<ItemCatalogPageProps> = ({
                     </td>
                     <td className="py-3.5 px-4 text-white/50 font-medium whitespace-nowrap">
                       {item.boqSection}
+                    </td>                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-1">
+                        <button
+                          onClick={() => {
+                            const newDesc = prompt('Update work description:', item.standardDescription || item.title);
+                            if (newDesc && newDesc.trim()) {
+                              updateMutation.mutate({
+                                id: item.id,
+                                entry: { ...item, standardDescription: newDesc.trim() }
+                              });
+                            }
+                          }}
+                          className="p-1.5 hover:bg-brand-500/15 rounded-lg transition-colors group"
+                          title="Edit entry"
+                        >
+                          <Pencil className="w-3.5 h-3.5 text-white/30 group-hover:text-brand-400" />
+                        </button>
+                        <button
+                          onClick={() => {
+                            if (window.confirm(`Delete catalog entry "${item.code}"? This cannot be undone.`)) {
+                              deleteMutation.mutate(item.id);
+                            }
+                          }}
+                          className="p-1.5 hover:bg-red-500/15 rounded-lg transition-colors group"
+                          title="Delete entry"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 text-white/30 group-hover:text-red-400" />
+                        </button>
+                      </div>
                     </td>
-                    <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold rounded-md text-[10px]">
-                        NRM2 Standard
-                      </span>
-                    </td>
+
+
 
                   </tr>
                 ))

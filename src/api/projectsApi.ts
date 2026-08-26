@@ -295,3 +295,84 @@ export const uploadProjectDrawingApi = async (
     uploadedAt: d.uploadedAt || new Date().toISOString()
   };
 };
+
+export const updateProjectApi = async (id: string, payload: Partial<CreateProjectPayload> & { status?: string }): Promise<Project | null> => {
+  try {
+    const response = await axiosClient.put<ApiResponseEnvelope<any>>(`/projects/${id}`, payload);
+    if (response.data?.success && response.data?.data) {
+      const p = response.data.data;
+      return {
+        id: p.id,
+        projectCode: p.projectCode,
+        name: p.name,
+        clientName: p.clientName,
+        location: p.location,
+        startDate: p.startDate ? p.startDate.split('T')[0] : payload.startDate || '2026-03-01',
+        completionDate: p.completionDate ? p.completionDate.split('T')[0] : payload.completionDate || '2027-09-30',
+        status: p.status || payload.status || 'Active',
+        budget: p.budget || payload.budget || 0,
+        description: p.description || payload.description || '',
+        createdByUserId: p.createdByUserId,
+        createdByUserName: p.createdByUserName,
+        drawings: []
+      };
+    }
+    return null;
+  } catch (error) {
+    console.error('Failed to update project:', error);
+    return null;
+  }
+};
+
+export const deleteProjectApi = async (id: string): Promise<boolean> => {
+  try {
+    const response = await axiosClient.delete<ApiResponseEnvelope<any>>(`/projects/${id}`);
+    return response.data?.success ?? false;
+  } catch (error) {
+    console.error('Failed to delete project:', error);
+    return false;
+  }
+};
+
+export const updateTakingOffItemApi = async (projectId: string, itemId: string, payload: Partial<CreateTakingOffPayload>): Promise<TakingOffItem | null> => {
+  try {
+    const response = await axiosClient.put<ApiResponseEnvelope<any>>(`/projects/${projectId}/taking-off/${itemId}`, payload);
+    if (response.data?.success && response.data?.data) {
+      const i = response.data.data;
+      return {
+        id: i.id || itemId,
+        projectId: i.projectId || projectId,
+        boqSection: i.boqSection,
+        itemReference: i.itemReference,
+        element: i.element,
+        description: i.description,
+        location: i.location,
+        classificationCode: i.classificationCode,
+        unit: i.unit,
+        timesing: i.timesing,
+        length: i.length,
+        width: i.width,
+        height: i.height,
+        deductions: [],
+        wastePercentage: i.wastePercentage,
+        createdAt: i.createdAt || new Date().toISOString(),
+        updatedAt: i.updatedAt || new Date().toISOString()
+      };
+    }
+    return null;
+  } catch (error) {
+    console.error('Failed to update taking-off item:', error);
+    return null;
+  }
+};
+
+export const deleteTakingOffItemApi = async (projectId: string, itemId: string): Promise<boolean> => {
+  try {
+    const response = await axiosClient.delete<ApiResponseEnvelope<any>>(`/projects/${projectId}/taking-off/${itemId}`);
+    return response.data?.success ?? false;
+  } catch (error) {
+    console.error('Failed to delete taking-off item:', error);
+    return false;
+  }
+};
+

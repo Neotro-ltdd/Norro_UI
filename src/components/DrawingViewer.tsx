@@ -54,7 +54,7 @@ export const DrawingViewer: React.FC<DrawingViewerProps> = ({
     if (!url) return '';
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('blob:') || url.startsWith('data:')) return url;
     // Relative path — prepend the API base URL
-    const baseUrl = 'http://localhost:5139';
+    const baseUrl = import.meta.env.VITE_STORAGE_BASE_URL || 'https://localhost:7195';
     return url.startsWith('/') ? `${baseUrl}${url}` : `${baseUrl}/${url}`;
   };
 
