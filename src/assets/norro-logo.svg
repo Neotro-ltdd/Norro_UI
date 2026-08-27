@@ -1,18 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#F5A623;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#d4891a;stop-opacity:1" />
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F3A85"/>
+      <stop offset="100%" stop-color="#0A2455"/>
     </linearGradient>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0A1628;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#112240;stop-opacity:1" />
+    <linearGradient id="ribbon2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B2E6B"/>
+      <stop offset="100%" stop-color="#5FB3F7"/>
+    </linearGradient>
+    <linearGradient id="towerB2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E5FB8"/>
+      <stop offset="100%" stop-color="#3B9CF0"/>
+    </linearGradient>
+    <linearGradient id="towerA2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4FA8E8"/>
+      <stop offset="100%" stop-color="#7CC4F7"/>
     </linearGradient>
   </defs>
-  <!-- Rounded square background -->
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#bgGrad)" stroke="#1b3556" stroke-width="1"/>
-  <!-- Stylized N letterform -->
-  <path d="M14 36V12h3.5l12.5 16.5V12H33v24h-3.5L17 19.5V36H14z" fill="url(#nGrad)"/>
-  <!-- Subtle construction accent line -->
-  <line x1="14" y1="38" x2="34" y2="38" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+
+  <rect x="0" y="0" width="400" height="400" rx="64" fill="url(#bg)"/>
+
+  <g transform="translate(75,60)">
+    <!-- blueprint roll -->
+    <g transform="translate(0,210) rotate(-8)">
+      <rect x="0" y="0" width="130" height="30" rx="15" fill="#FFFFFF" opacity="0.95"/>
+      <line x1="16" y1="5" x2="16" y2="25" stroke="#3B9CF0" stroke-width="2"/>
+      <line x1="30" y1="5" x2="30" y2="25" stroke="#3B9CF0" stroke-width="2"/>
+      <line x1="44" y1="5" x2="44" y2="25" stroke="#3B9CF0" stroke-width="2"/>
+      <line x1="58" y1="5" x2="58" y2="25" stroke="#3B9CF0" stroke-width="2"/>
+      <line x1="72" y1="5" x2="72" y2="25" stroke="#3B9CF0" stroke-width="2"/>
+      <circle cx="126" cy="15" r="15" fill="#EAF3FD"/>
+    </g>
+
+    <!-- left tower -->
+    <rect x="20" y="100" width="60" height="150" fill="url(#towerA2)"/>
+    <rect x="32" y="118" width="8" height="12" fill="#EAF3FD"/>
+    <rect x="50" y="118" width="8" height="12" fill="#EAF3FD"/>
+    <rect x="32" y="140" width="8" height="12" fill="#EAF3FD"/>
+    <rect x="50" y="140" width="8" height="12" fill="#EAF3FD"/>
+
+    <!-- right tower -->
+    <rect x="135" y="50" width="70" height="200" fill="url(#towerB2)"/>
+    <rect x="163" y="66" width="14" height="166" fill="#5FB3F7"/>
+
+    <!-- diagonal N ribbon -->
+    <polygon points="4,250 56,250 200,74 200,50 166,50" fill="url(#ribbon2)"/>
+
+    <!-- hard hat -->
+    <g transform="translate(150,4)">
+      <ellipse cx="36" cy="38" rx="38" ry="12" fill="#E08A00"/>
+      <path d="M4,36 A32,34 0 0 1 66,36 L66,38 L4,38 Z" fill="#F5A623"/>
+      <rect x="28" y="0" width="14" height="10" rx="3" fill="#E08A00"/>
+    </g>
+  </g>
 </svg>
