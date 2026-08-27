@@ -750,6 +750,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           onSaveItem={onSaveItem}
           onOpenUploadDrawings={() => setDrawingModalProjectId(selectedProject.id)}
           onCloseSplitScreen={() => setIsSplitScreenOpen(false)}
+          onUpdateProjectDrawings={onUpdateProjectDrawings}
         />
       )}
 

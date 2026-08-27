@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { fetchItemCatalogApi } from '../api/itemCatalogApi';
+import { uploadProjectDrawingApi } from '../api/projectsApi';
 import { ItemCatalogEntry } from '../types/itemCatalog';
 import { 
   FileText, 
@@ -14,7 +15,8 @@ import {
   Info,
   ChevronRight,
   ArrowRightLeft,
-  X
+  X,
+  Loader2
 } from 'lucide-react';
 import { Project, TakingOffItem, ProjectDrawing, ElementType, MeasurementUnit, BOQSection, BOQ_SECTION_LIST, UNIT_NAMES } from '../types/takingOff';
 import { DrawingViewer } from './DrawingViewer';
@@ -25,6 +27,7 @@ interface SplitScreenTakingOffProps {
   onSaveItem: (item: TakingOffItem) => void;
   onOpenUploadDrawings: () => void;
   onCloseSplitScreen: () => void;
+  onUpdateProjectDrawings?: (projectId: string, drawings: ProjectDrawing[]) => void;
 }
 
 export const SplitScreenTakingOff: React.FC<SplitScreenTakingOffProps> = ({
@@ -32,11 +35,62 @@ export const SplitScreenTakingOff: React.FC<SplitScreenTakingOffProps> = ({
   items,
   onSaveItem,
   onOpenUploadDrawings,
-  onCloseSplitScreen
+  onCloseSplitScreen,
+  onUpdateProjectDrawings
 }) => {
   const drawings = project.drawings || [];
   const [activeDrawingId, setActiveDrawingId] = useState<string>(drawings[0]?.id || '');
   const [splitRatio, setSplitRatio] = useState<'50-50' | '60-40' | '70-30' | '40-60'>('50-50');
+
+  // Direct PDF File Upload States
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadNotification, setUploadNotification] = useState<string | null>(null);
+
+  const handleDirectFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setIsUploading(true);
+    setUploadNotification("Uploading PDF blueprint to server database...");
+
+    try {
+      const newUploadedDrawings: ProjectDrawing[] = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+        
+        const isElec = cleanName.toLowerCase().includes('elec') || cleanName.toLowerCase().includes('mep');
+        const isStruct = cleanName.toLowerCase().includes('struct') || cleanName.toLowerCase().includes('slab');
+        const prefix = isElec ? 'ELE' : isStruct ? 'STR' : 'ARC';
+        const drwNum = `${prefix}-${100 + drawings.length + i + 1}`;
+        const category = isElec ? 'MEP Services' : isStruct ? 'Structural' : 'Architectural';
+
+        // Direct API POST /api/projects/{id}/drawings/upload
+        const serverDrawing = await uploadProjectDrawingApi(project.id, file, drwNum, cleanName, category);
+        newUploadedDrawings.push(serverDrawing);
+      }
+
+      const updatedDrawings = [...newUploadedDrawings, ...drawings];
+      
+      if (newUploadedDrawings.length > 0) {
+        setActiveDrawingId(newUploadedDrawings[0].id);
+      }
+
+      if (onUpdateProjectDrawings) {
+        onUpdateProjectDrawings(project.id, updatedDrawings);
+      }
+
+      setUploadNotification(`Successfully uploaded ${files.length} drawing blueprint(s)!`);
+    } catch (err: any) {
+      console.error("Direct drawing upload failed:", err);
+      const msg = err.response?.data?.message || err.message || "Failed to upload drawing. Please check backend API.";
+      setUploadNotification(`Upload error: ${msg}`);
+    } finally {
+      setIsUploading(false);
+      setTimeout(() => setUploadNotification(null), 4000);
+    }
+  };
 
   // Load catalog items from C# backend
   const [catalogItems, setCatalogItems] = useState<ItemCatalogEntry[]>([]);
@@ -137,12 +191,37 @@ export const SplitScreenTakingOff: React.FC<SplitScreenTakingOffProps> = ({
 
         {/* Toolbar Controls */}
         <div className="flex items-center space-x-3">
+          {uploadNotification && (
+            <div className="px-3 py-1 bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs font-bold rounded-xl flex items-center space-x-1.5 animate-pulse">
+              <span>{uploadNotification}</span>
+            </div>
+          )}
+
+          <label className="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs rounded-xl flex items-center space-x-1.5 transition-all cursor-pointer shadow-glow">
+            {isUploading ? (
+              <Loader2 className="w-3.5 h-3.5 text-white animate-spin" />
+            ) : (
+              <Upload className="w-3.5 h-3.5 text-white" />
+            )}
+            <span>{isUploading ? 'Uploading PDF...' : 'Upload PDF Drawings'}</span>
+            <input
+              type="file"
+              accept=".pdf,.png,.jpg,.jpeg"
+              multiple
+              disabled={isUploading}
+              onChange={handleDirectFileUpload}
+              className="hidden"
+            />
+          </label>
+
           <button
+            type="button"
             onClick={onOpenUploadDrawings}
             className="px-3 py-1.5 bg-surface-dark/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl flex items-center space-x-1.5 transition-all"
+            title="Manage & View Drawings"
           >
-            <Upload className="w-3.5 h-3.5 text-teal-400" />
-            <span>Upload PDF Drawings</span>
+            <Layers className="w-3.5 h-3.5 text-teal-400" />
+            <span>Manage Sheets ({drawings.length})</span>
           </button>
 
           {/* Split Ratio Switcher */}

@@ -129,7 +129,7 @@ export const ProjectDrawingsModal: React.FC<ProjectDrawingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[200] flex items-center justify-center p-4">
       <div className="bg-surface-card rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-5 border border-surface-edge/20 duration-150 max-h-[90vh] overflow-y-auto font-sans">
         
         {/* Modal Header */}
