@@ -85,7 +85,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Mobile Header / Close Button */}
         <div className="flex items-center justify-between p-4 border-b border-surface-edge/20 md:hidden">
           <div className="flex items-center space-x-2">
-            <img src="/src/assets/norro-logo.svg" alt="Norro QS" className="h-7 w-7 rounded-lg" />
+            <img src="/norro-logo.svg" alt="Norro QS" className="h-7 w-7 rounded-lg" />
             <span className="text-xs font-black text-white uppercase tracking-wider">NORRO QS</span>
           </div>
           <button 

@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Brand Logo & Title */}
         <div className="flex items-center space-x-2">
-          <img src="/src/assets/norro-logo.svg" alt="Norro QS" className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl shadow-glow shrink-0" />
+          <img src="/norro-logo.svg" alt="Norro QS" className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl shadow-glow shrink-0" />
           <div>
             <div className="text-xs sm:text-sm font-black text-white tracking-tight uppercase leading-none">NORRO <span className="text-brand-500">QS</span></div>
             <div className="hidden sm:block text-[10px] text-white/40 font-semibold mt-0.5">Takeoff • Estimate • Analyze</div>

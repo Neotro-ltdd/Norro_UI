@@ -205,7 +205,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
 
       <div className="w-full max-w-md bg-surface-card/70 backdrop-blur-xl rounded-3xl shadow-glass border border-surface-edge/30 p-8 z-10 duration-500">
         <div className="text-center space-y-3 mb-8">
-          <img src="/src/assets/norro-logo.svg" alt="Norro QS" className="w-16 h-16 mx-auto rounded-2xl shadow-glow" />
+          <img src="/norro-logo.svg" alt="Norro QS" className="w-16 h-16 mx-auto rounded-2xl shadow-glow" />
           <div>
             <h1 className="text-2xl font-black text-white tracking-tight">NORRO <span className="text-brand-500">QS</span></h1>
             <p className="text-xs text-white/40 font-semibold mt-1 tracking-wider uppercase">Takeoff • Estimate • Analyze</p>
