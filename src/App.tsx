@@ -20,7 +20,7 @@ import { BOQTemplateModal } from './components/BOQTemplateModal';
 import { Project, TakingOffItem, MarketPriceItem, LaborRateItem } from './types/takingOff';
 import { User, UserActivityLog, UserRole, Department, UserStatus, ROLE_PERMISSIONS_PRESETS } from './types/user';
 import { logoutApi } from './api/authApi';
-import { createTakingOffItemApi, updateProjectApi, deleteProjectApi } from './api/projectsApi';
+import { createProjectApi, createTakingOffItemApi, updateProjectApi, deleteProjectApi } from './api/projectsApi';
 import { createUserApi, updateUserApi, toggleUserStatusApi, createUserActivityLogApi } from './api/usersApi';
 import { 
   useSessionQuery,
@@ -152,7 +152,20 @@ export const App: React.FC = () => {
 
   const handleAddProject = async (newProject: Project) => {
     if (!currentUser) return;
+
+    const createdProject = await createProjectApi({
+      projectCode: newProject.projectCode,
+      name: newProject.name,
+      clientName: newProject.clientName,
+      location: newProject.location,
+      budget: newProject.budget,
+      description: newProject.description,
+      startDate: newProject.startDate,
+      completionDate: newProject.completionDate
+    });
+
     queryClient.invalidateQueries({ queryKey: ['projects'] });
+    setActiveProjectId(createdProject.id);
     setActiveTab('projects');
 
     try {
@@ -160,7 +173,7 @@ export const App: React.FC = () => {
         userId: currentUser.id,
         userName: currentUser.fullName,
         userRole: currentUser.role,
-        action: `Created New Quantity Surveying Project: ${newProject.name} (${newProject.projectCode})`,
+        action: `Created New Quantity Surveying Project: ${createdProject.name} (${createdProject.projectCode})`,
         module: 'Taking-Off',
         ipAddress: '127.0.0.1'
       });
