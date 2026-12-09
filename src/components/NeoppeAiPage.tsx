@@ -100,8 +100,8 @@ export const NeoppeAiPage: React.FC = () => {
             <Bot className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Neoppe AI — CAD Take-Off</h1>
-            <p className="text-sm text-slate-500">
+            <h1 className="text-2xl font-bold text-white">Neoppe AI — CAD Take-Off</h1>
+            <p className="text-sm text-slate-300">
               Deterministic .dxf geometry extraction with zero LLM guesswork and full calculation traceability.
             </p>
           </div>
@@ -146,7 +146,7 @@ export const NeoppeAiPage: React.FC = () => {
               type="text"
               value={floorLevel}
               onChange={(e) => setFloorLevel(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               placeholder="Ground Floor"
             />
           </div>
@@ -159,7 +159,7 @@ export const NeoppeAiPage: React.FC = () => {
               type="number"
               value={defaultThicknessMm}
               onChange={(e) => setDefaultThicknessMm(Number(e.target.value) || 200)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
         </div>
@@ -215,7 +215,7 @@ export const NeoppeAiPage: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter by Wall Type, CAD Handle, Floor, or Room..."
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
