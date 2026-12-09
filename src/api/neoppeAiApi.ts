@@ -1,0 +1,100 @@
+import { axiosClient } from './axiosClient';
+
+export interface TakeOffSegmentDto {
+  id: string;
+  floorLevel: string;
+  cadHandle: string;
+  wallType: string;
+  thicknessMm: number;
+  roomName: string;
+  roomCode: string;
+  gridRef: string;
+  coordX: number;
+  coordY: number;
+  grossLm: number;
+  openingDeductedTag?: string | null;
+  openingDeductedMm: number;
+  netLm: number;
+  flaggedAmbiguity?: string | null;
+}
+
+export interface TakeOffUploadResponse {
+  id: string;
+  fileName: string;
+  status: string;
+  totalSegments: number;
+  totalNetLm: number;
+  ambiguities: string[];
+}
+
+export interface TakeOffJobDetail {
+  id: string;
+  fileName: string;
+  status: string;
+  createdAtUtc: string;
+  completedAtUtc?: string | null;
+  auditSummaryJson?: string | null;
+  segments: TakeOffSegmentDto[];
+}
+
+export interface ExplainFigureResponse {
+  question: string;
+  totalSegments: number;
+  totalNetLm: number;
+  formula: string;
+  segments: Array<{
+    id: string;
+    cadHandle: string;
+    wallType: string;
+    floorLevel: string;
+    gridRef: string;
+    grossLm: number;
+    openingDeductedMm: number;
+    netLm: number;
+    calculationTrace: Record<string, unknown>;
+    flaggedAmbiguity?: string | null;
+  }>;
+}
+
+export async function uploadDxfTakeOffApi(
+  file: File,
+  floorLevel = 'Ground Floor',
+  defaultThicknessMm = 200
+): Promise<TakeOffUploadResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('floorLevel', floorLevel);
+  formData.append('defaultThicknessMm', String(defaultThicknessMm));
+
+  const res = await axiosClient.post('/v1/neoppe-ai/takeoffs', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return res.data.data;
+}
+
+export async function getTakeOffJobApi(jobId: string): Promise<TakeOffJobDetail> {
+  const res = await axiosClient.get(`/v1/neoppe-ai/takeoffs/${jobId}`);
+  return res.data.data;
+}
+
+export async function explainTakeOffFigureApi(
+  jobId: string,
+  payload: { segmentId?: string; wallType?: string; question?: string }
+): Promise<ExplainFigureResponse> {
+  const res = await axiosClient.post(`/v1/neoppe-ai/takeoffs/${jobId}/explain`, payload);
+  return res.data.data;
+}
+
+export async function downloadTakeOffExcelApi(jobId: string, fileName: string): Promise<void> {
+  const res = await axiosClient.get(`/v1/neoppe-ai/takeoffs/${jobId}/export`, {
+    responseType: 'blob',
+  });
+  const url = window.URL.createObjectURL(new Blob([res.data]));
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', `${fileName.replace(/\.[^/.]+$/, '')}_BOQ.xlsx`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+}

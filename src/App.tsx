@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { TakingOffPage } from './components/TakingOffPage';
+import { NeoppeAiPage } from './components/NeoppeAiPage';
 import { ProjectsPage } from './components/ProjectsPage';
 import { RateAnalysisPage } from './components/RateAnalysisPage';
 import { MarketPricesPage } from './components/MarketPricesPage';
@@ -432,6 +433,8 @@ export const App: React.FC = () => {
               setActiveProjectId={setActiveProjectId}
             />
           )}
+
+          {activeTab === 'neoppe-ai' && <NeoppeAiPage />}
 
           {activeTab === 'taking-off' && (
             <TakingOffPage 

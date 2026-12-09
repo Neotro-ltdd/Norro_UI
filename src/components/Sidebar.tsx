@@ -10,6 +10,7 @@ import {
   Wrench,
   BookOpen,
   Scissors,
+  Bot,
   X,
   ChevronLeft,
   ChevronRight
@@ -51,6 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: 'Home' },
     { id: 'projects', label: 'Projects', icon: Building2, badge: projectCount !== undefined ? `${projectCount}` : 'Main' },
     { id: 'taking-off', label: 'Taking Off', icon: Calculator },
+    { id: 'neoppe-ai', label: 'Neoppe AI', icon: Bot, badge: 'CAD' },
     { id: 'item-catalog', label: 'Item Catalog', icon: BookOpen, badge: 'Setup' },
     ...(isAdmin ? [{ id: 'user-management', label: 'User Management', icon: Users, badge: userCount !== undefined ? `${userCount}` : 'RBAC' }] : []),
     { id: 'rate-analysis', label: 'Rate Analysis', icon: Sparkles, badge: 'Engine' },
