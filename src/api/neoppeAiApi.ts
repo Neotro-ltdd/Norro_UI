@@ -85,6 +85,14 @@ export async function explainTakeOffFigureApi(
   return res.data.data;
 }
 
+export async function syncTakeOffToBoqApi(
+  jobId: string,
+  projectId: string
+): Promise<{ boqNodeId: string; linesCreated: number }> {
+  const res = await axiosClient.post(`/v1/neoppe-ai/takeoffs/${jobId}/sync-boq`, { projectId });
+  return res.data.data;
+}
+
 export async function downloadTakeOffExcelApi(jobId: string, fileName: string): Promise<void> {
   const res = await axiosClient.get(`/v1/neoppe-ai/takeoffs/${jobId}/export`, {
     responseType: 'blob',
