@@ -109,6 +109,8 @@ export const NeoppeAiPage: React.FC = () => {
 
         {jobDetail && (
           <button
+            type="button"
+            aria-label="Download 3-Tab BOQ Excel Workbook"
             onClick={() => downloadTakeOffExcelApi(jobDetail.id, jobDetail.fileName)}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
           >
