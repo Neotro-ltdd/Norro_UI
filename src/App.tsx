@@ -4,6 +4,7 @@ import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { TakingOffPage } from './components/TakingOffPage';
 import { NeoppeAiPage } from './components/NeoppeAiPage';
+import { CommercialHubPage } from './components/CommercialHubPage';
 import { ProjectsPage } from './components/ProjectsPage';
 import { RateAnalysisPage } from './components/RateAnalysisPage';
 import { MarketPricesPage } from './components/MarketPricesPage';
@@ -435,6 +436,10 @@ export const App: React.FC = () => {
           )}
 
           {activeTab === 'neoppe-ai' && <NeoppeAiPage />}
+
+          {activeTab === 'commercial-hub' && (
+            <CommercialHubPage projects={accessibleProjects} activeProjectId={activeProjectId} />
+          )}
 
           {activeTab === 'taking-off' && (
             <TakingOffPage 
