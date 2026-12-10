@@ -35,6 +35,13 @@ export async function simulateMarginApi(
   return res.data.data;
 }
 
+export async function getTenderSummaryApi(projectId: string, gfaM2?: number) {
+  const res = await axiosClient.get(`/v1/commercial/projects/${projectId}/tender-summary`, {
+    params: gfaM2 ? { gfaM2 } : undefined,
+  });
+  return res.data.data;
+}
+
 // ─── Post-Contract Valuations & Variations ───────────────────────────────────
 
 export async function createValuationApi(
