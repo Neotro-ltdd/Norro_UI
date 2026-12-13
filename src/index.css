@@ -6,12 +6,9 @@
 
 @layer base {
   body {
-    @apply bg-surface-dark text-white font-sans antialiased;
-    background-image: 
-      radial-gradient(ellipse at 20% 20%, rgba(29, 158, 117, 0.04) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 60%, rgba(57, 95, 160, 0.04) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 80%, rgba(10, 22, 40, 0.03) 0%, transparent 50%);
-    background-attachment: fixed;
+    background-color: #F4F6F4;
+    color: #18221C;
+    @apply font-sans antialiased;
   }
 
   ::selection {
@@ -35,7 +32,7 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-brand-500 hover:bg-brand-600 text-brand-950 font-bold py-2.5 px-4 rounded-xl shadow-glow transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:ring-offset-2 focus:ring-offset-surface-dark active:scale-95;
+    @apply bg-[#3B4D42] hover:bg-[#2A3B31] text-white font-semibold py-2.5 px-4 rounded-xl transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#3B4D42]/40 active:scale-95;
   }
 
   .btn-secondary {
