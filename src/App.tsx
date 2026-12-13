@@ -14,6 +14,7 @@ import { BarBendingSchedulePage } from './components/BarBendingSchedulePage';
 import { UserManagementPage } from './components/UserManagementPage';
 import { ReportsPage } from './components/ReportsPage';
 import { AuthScreen } from './components/AuthScreen';
+import { LandingPage } from './components/LandingPage';
 import { EmailVerificationBanner } from './components/EmailVerificationBanner';
 import { UserProfileModal } from './components/UserProfileModal';
 import { DashboardPage } from './components/DashboardPage';
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
 
   // ─── UI State ───────────────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [showAuth, setShowAuth] = useState<boolean>(false);
   const [activeProjectId, setActiveProjectId] = useState<string>('');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
@@ -346,6 +348,9 @@ export const App: React.FC = () => {
   }
 
   if (!currentUser) {
+    if (!showAuth) {
+      return <LandingPage onGetStarted={() => setShowAuth(true)} />;
+    }
     return (        <AuthScreen 
         onLoginSuccess={(_user) => {
           sessionQuery.refetch(); // refetch /me with the new token
