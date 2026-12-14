@@ -59,12 +59,24 @@ export interface ExplainFigureResponse {
 export async function uploadDxfTakeOffApi(
   file: File,
   floorLevel = 'Ground Floor',
-  defaultThicknessMm = 200
+  defaultThicknessMm = 200,
+  options?: {
+    clearHeightM?: number;
+    slabThicknessM?: number;
+    elementCategory?: string;
+    materialFilter?: string;
+    mixRatio?: string;
+  }
 ): Promise<TakeOffUploadResponse> {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('floorLevel', floorLevel);
   formData.append('defaultThicknessMm', String(defaultThicknessMm));
+  if (options?.clearHeightM) formData.append('clearHeightM', String(options.clearHeightM));
+  if (options?.slabThicknessM) formData.append('slabThicknessM', String(options.slabThicknessM));
+  if (options?.elementCategory) formData.append('elementCategory', options.elementCategory);
+  if (options?.materialFilter) formData.append('materialFilter', options.materialFilter);
+  if (options?.mixRatio) formData.append('mixRatio', options.mixRatio);
 
   const res = await axiosClient.post('/v1/neoppe-ai/takeoffs', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },

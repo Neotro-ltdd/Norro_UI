@@ -23,7 +23,12 @@ import {
 export const NeoppeAiPage: React.FC = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [floorLevel, setFloorLevel] = useState('Ground Floor');
-  const [defaultThicknessMm, setDefaultThicknessMm] = useState(200);
+  const [elementCategory, setElementCategory] = useState<'Wall' | 'Concrete' | 'Finish' | 'Opening'>('Wall');
+  const [materialFilter, setMaterialFilter] = useState('225mm Sandcrete Blockwork');
+  const [mixRatio, setMixRatio] = useState('1:2:4 (Grade 25)');
+  const [defaultThicknessMm, setDefaultThicknessMm] = useState(225);
+  const [clearHeightM, setClearHeightM] = useState(3.0);
+  const [slabThicknessM, setSlabThicknessM] = useState(0.15);
   const [isUploading, setIsUploading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [jobDetail, setJobDetail] = useState<TakeOffJobDetail | null>(null);
@@ -47,7 +52,13 @@ export const NeoppeAiPage: React.FC = () => {
     setExplainResult(null);
 
     try {
-      const uploaded = await uploadDxfTakeOffApi(selectedFile, floorLevel, defaultThicknessMm);
+      const uploaded = await uploadDxfTakeOffApi(selectedFile, floorLevel, defaultThicknessMm, {
+        clearHeightM,
+        slabThicknessM,
+        elementCategory,
+        materialFilter,
+        mixRatio: elementCategory === 'Concrete' ? mixRatio : undefined,
+      });
       const detail = await getTakeOffJobApi(uploaded.id);
       setJobDetail(detail);
     } catch (err: any) {
@@ -142,26 +153,159 @@ export const NeoppeAiPage: React.FC = () => {
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
               Floor Level
             </label>
-            <input
-              type="text"
+            <select
               value={floorLevel}
               onChange={(e) => setFloorLevel(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="Ground Floor"
-            />
+            >
+              <option value="Basement">Basement</option>
+              <option value="Ground Floor">Ground Floor</option>
+              <option value="First Floor">First Floor</option>
+              <option value="Second Floor">Second Floor</option>
+              <option value="Third Floor">Third Floor</option>
+              <option value="Fourth Floor">Fourth Floor</option>
+              <option value="Fifth Floor">Fifth Floor</option>
+              <option value="Roof Level">Roof Level</option>
+            </select>
           </div>
 
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-              Default Thickness (mm)
+              Element of Work
             </label>
-            <input
-              type="number"
-              value={defaultThicknessMm}
-              onChange={(e) => setDefaultThicknessMm(Number(e.target.value) || 200)}
+            <select
+              value={elementCategory}
+              onChange={(e) => {
+                const val = e.target.value as 'Wall' | 'Concrete' | 'Finish' | 'Opening';
+                setElementCategory(val);
+                if (val === 'Wall') {
+                  setMaterialFilter('225mm Sandcrete Blockwork');
+                  setDefaultThicknessMm(225);
+                } else if (val === 'Concrete') {
+                  setMaterialFilter('Slabs');
+                } else if (val === 'Finish') {
+                  setMaterialFilter('Floor Tiling');
+                } else {
+                  setMaterialFilter('Doors & Windows');
+                }
+              }}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            />
+            >
+              <option value="Wall">Walls & Partitions</option>
+              <option value="Concrete">Concrete Works</option>
+              <option value="Finish">Floor & Wall Finishes</option>
+              <option value="Opening">Openings (Doors & Windows)</option>
+            </select>
           </div>
+        </div>
+
+        {/* Cascading Material / Mix Ratio Row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              {elementCategory === 'Concrete' ? 'Concrete Element' : 'Material / Category'}
+            </label>
+            <select
+              value={materialFilter}
+              onChange={(e) => {
+                const mat = e.target.value;
+                setMaterialFilter(mat);
+                if (mat.includes('225mm')) setDefaultThicknessMm(225);
+                else if (mat.includes('150mm')) setDefaultThicknessMm(150);
+                else if (mat.includes('Gypsum') || mat.includes('Plasterboard')) setDefaultThicknessMm(100);
+                else if (mat.includes('Glass')) setDefaultThicknessMm(12);
+              }}
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+            >
+              {elementCategory === 'Wall' && (
+                <>
+                  <option value="225mm Sandcrete Blockwork">225mm Sandcrete Blockwork</option>
+                  <option value="150mm Sandcrete Blockwork">150mm Sandcrete Blockwork</option>
+                  <option value="Gypsum Board Partition">Gypsum Board Partition (100mm)</option>
+                  <option value="Plasterboard Partition">Plasterboard Partition (100mm)</option>
+                  <option value="Glass Wall Partition">Glass Wall Partition (12mm)</option>
+                </>
+              )}
+              {elementCategory === 'Concrete' && (
+                <>
+                  <option value="Slabs">Reinforced Concrete Slabs</option>
+                  <option value="Beams">Reinforced Concrete Beams</option>
+                  <option value="Columns">Reinforced Concrete Columns</option>
+                  <option value="Foundations">Foundations / Bases</option>
+                </>
+              )}
+              {elementCategory === 'Finish' && (
+                <>
+                  <option value="Floor Tiling">Floor Tiling</option>
+                  <option value="Cement & Sand Screeding">Cement & Sand Screeding</option>
+                  <option value="Wall Plastering">Wall Plastering</option>
+                  <option value="Painting">Painting</option>
+                </>
+              )}
+              {elementCategory === 'Opening' && (
+                <>
+                  <option value="Doors & Windows">Doors & Windows (Nr)</option>
+                </>
+              )}
+            </select>
+          </div>
+
+          {elementCategory === 'Concrete' ? (
+            <>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Concrete Mix Ratio
+                </label>
+                <select
+                  value={mixRatio}
+                  onChange={(e) => setMixRatio(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+                >
+                  <option value="1:2:4 (Grade 25)">1:2:4 (Grade 25 — Structural)</option>
+                  <option value="1:1.5:3 (Grade 30)">1:1.5:3 (Grade 30 — Heavy)</option>
+                  <option value="1:3:6 (Grade 15)">1:3:6 (Grade 15 — Blinding)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Slab / Element Depth (m)
+                </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={slabThicknessM}
+                  onChange={(e) => setSlabThicknessM(Number(e.target.value) || 0.15)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Wall Thickness (mm)
+                </label>
+                <input
+                  type="number"
+                  value={defaultThicknessMm}
+                  onChange={(e) => setDefaultThicknessMm(Number(e.target.value) || 200)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Clear Height (m)
+                </label>
+                <input
+                  type="number"
+                  step="0.1"
+                  value={clearHeightM}
+                  onChange={(e) => setClearHeightM(Number(e.target.value) || 3.0)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+                />
+              </div>
+            </>
+          )}
         </div>
 
         {errorMessage && (
