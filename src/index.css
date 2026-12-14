@@ -163,3 +163,19 @@ html:not(.dark) .bg-\[\#3B4D42\] .text-white,
 html:not(.dark) .bg-\[\#2A3B31\] .text-white {
   color: #FFFFFF;
 }
+
+html:not(.dark) .text-white\/30,
+html:not(.dark) .text-white\/20,
+html:not(.dark) .text-slate-200,
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-navy-300,
+html:not(.dark) .text-navy-400 {
+  color: #4A5A50;
+}
+html:not(.dark) button.bg-brand-500,
+html:not(.dark) button.bg-brand-600,
+html:not(.dark) a.bg-brand-500,
+html:not(.dark) a.bg-brand-600 {
+  color: #FFFFFF;
+}
