@@ -143,29 +143,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
           <div className="lg:col-span-7">
             <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-xl bg-white">
               <img
-                src="/images/hero-cad-boq.jpg"
-                alt="Norro QS CAD Takeoff to Priced BOQ"
+                src="/images/site-laptop-showcase.jpg"
+                alt="Norro QS Site to Office Quantity Surveying"
                 className="w-full h-auto object-cover"
               />
             </div>
-          </div>
-        </section>
-
-        {/* Visual QS Showcase Strip */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-sm bg-white">
-            <img
-              src="/images/qs-zone-inspector.jpg"
-              alt="Norro QS Zone-by-Zone Audit Inspector"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-sm bg-white">
-            <img
-              src="/images/site-laptop-showcase.jpg"
-              alt="Norro QS Site to Office Quantity Surveying"
-              className="w-full h-auto object-cover"
-            />
           </div>
         </section>
 
