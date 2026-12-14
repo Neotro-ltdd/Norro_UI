@@ -139,132 +139,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             </div>
           </div>
 
-          {/* Right: Interactive Zone-to-BOQ Plan Stage */}
-          <div className="lg:col-span-7 bg-[#12261E] text-white rounded-2xl p-5 md:p-6 space-y-4 border border-[#1E3F31] shadow-xl">
-            {/* Zone Selector Pills */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
-                Interactive Floor Plan • Click a Zone
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {(['zone1', 'zone2', 'zone3'] as ZoneId[]).map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setActiveZone(id)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                      activeZone === id
-                        ? 'bg-[#10B981] text-[#12261E]'
-                        : 'bg-white/10 text-[#CBD5E1] hover:bg-white/20 hover:text-white'
-                    }`}
-                  >
-                    {ZONES[id].code}
-                  </button>
-                ))}
-              </div>
+          {/* Right: Hero Visual Showcase */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-xl bg-white">
+              <img
+                src="/images/hero-cad-boq.jpg"
+                alt="Norro QS CAD Takeoff to Priced BOQ"
+                className="w-full h-auto object-cover"
+              />
             </div>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-              {/* Stylized Floor Plan SVG */}
-              <div className="md:col-span-7 bg-[#0D1F18] rounded-xl p-3 border border-white/10 flex items-center justify-center">
-                <svg viewBox="0 0 320 210" className="w-full h-48" fill="none" aria-label="Interactive QS Floor Plan">
-                  {/* Blueprint grid ticks */}
-                  <line x1="25" y1="15" x2="25" y2="195" stroke="#1E3F31" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="160" y1="15" x2="160" y2="195" stroke="#1E3F31" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="295" y1="15" x2="295" y2="195" stroke="#1E3F31" strokeWidth="1" strokeDasharray="3 3" />
-                  <text x="25" y="12" textAnchor="middle" fill="#A7F3D0" fontSize="8">A</text>
-                  <text x="160" y="12" textAnchor="middle" fill="#A7F3D0" fontSize="8">B</text>
-                  <text x="295" y="12" textAnchor="middle" fill="#A7F3D0" fontSize="8">C</text>
-
-                  {/* Zone 1: Floor Slab & Screed */}
-                  <rect
-                    x="32"
-                    y="28"
-                    width="120"
-                    height="155"
-                    rx="4"
-                    onClick={() => setActiveZone('zone1')}
-                    className="cursor-pointer transition-all"
-                    fill="#10B981"
-                    fillOpacity={activeZone === 'zone1' ? 0.38 : 0.14}
-                    stroke="#10B981"
-                    strokeWidth={activeZone === 'zone1' ? 2.5 : 1.2}
-                  />
-                  <text x="92" y="108" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold" className="pointer-events-none">
-                    Zone 1: Slab
-                  </text>
-
-                  {/* Zone 2: Partition & External Walls */}
-                  <rect
-                    x="164"
-                    y="28"
-                    width="124"
-                    height="92"
-                    rx="4"
-                    onClick={() => setActiveZone('zone2')}
-                    className="cursor-pointer transition-all"
-                    fill="#F59E0B"
-                    fillOpacity={activeZone === 'zone2' ? 0.35 : 0.14}
-                    stroke="#F59E0B"
-                    strokeWidth={activeZone === 'zone2' ? 2.5 : 1.2}
-                  />
-                  <text x="226" y="77" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold" className="pointer-events-none">
-                    Zone 2: Walls
-                  </text>
-
-                  {/* Zone 3: Columns & Rebar BBS */}
-                  <rect
-                    x="164"
-                    y="128"
-                    width="124"
-                    height="55"
-                    rx="4"
-                    onClick={() => setActiveZone('zone3')}
-                    className="cursor-pointer transition-all"
-                    fill="#60A5FA"
-                    fillOpacity={activeZone === 'zone3' ? 0.35 : 0.14}
-                    stroke="#60A5FA"
-                    strokeWidth={activeZone === 'zone3' ? 2.5 : 1.2}
-                  />
-                  <text x="226" y="159" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold" className="pointer-events-none">
-                    Zone 3: Columns
-                  </text>
-                </svg>
-              </div>
-
-              {/* Attached QS Audit Inspector */}
-              <div className="md:col-span-5 bg-white/5 rounded-xl p-4 border border-white/10 flex flex-col justify-between space-y-3 text-xs">
-                <div className="space-y-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: zone.color }}>
-                    {zone.code}
-                  </div>
-                  <div className="font-semibold text-white text-sm leading-snug">{zone.name}</div>
-                  <div className="text-[11px] text-[#CBD5E1]">{zone.method}</div>
-                </div>
-
-                <div className="space-y-1.5 pt-2 border-t border-white/10">
-                  <div className="flex justify-between text-white">
-                    <span>Gross:</span>
-                    <span className="font-semibold">{zone.gross}</span>
-                  </div>
-                  <div className="flex justify-between text-[#FDE68A]">
-                    <span>Deductions:</span>
-                    <span className="font-semibold">{zone.deduction}</span>
-                  </div>
-                  <div className="flex justify-between text-[#A7F3D0] font-bold text-sm pt-1 border-t border-white/10">
-                    <span>Net:</span>
-                    <span>{zone.net}</span>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 space-y-1 text-[11px]">
-                  <div className="text-white font-medium">{zone.boqItem}</div>
-                  <div className="text-[#A7F3D0] flex items-center gap-1">
-                    <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" /> {zone.status}
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Visual QS Showcase Strip */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-sm bg-white">
+            <img
+              src="/images/qs-zone-inspector.jpg"
+              alt="Norro QS Zone-by-Zone Audit Inspector"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-[#DCE3DE] shadow-sm bg-white">
+            <img
+              src="/images/site-laptop-showcase.jpg"
+              alt="Norro QS Site to Office Quantity Surveying"
+              className="w-full h-auto object-cover"
+            />
           </div>
         </section>
 
