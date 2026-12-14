@@ -9,38 +9,38 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#e6f7f1',
-          100: '#b3e8d8',
-          200: '#80d9bf',
-          300: '#4dcaa6',
-          400: '#5DCAA5',   // Lighter Teal — secondary highlights
-          500: '#1D9E75',   // Primary Teal — accent
-          600: '#178A63',   // Darker Teal
-          700: '#117050',
-          800: '#0b573d',
-          900: '#063d2a',
-          950: '#032418',
+          50: '#E9EFEA',
+          100: '#D1DDD5',
+          200: '#A8BFB0',
+          300: '#7D9E89',
+          400: '#587A65',
+          500: '#3B4D42',   // Deep Forest Green — primary accent
+          600: '#2A3B31',   // Darker Forest Green
+          700: '#223028',
+          800: '#1A251F',
+          900: '#121A15',
+          950: '#0B100D',
         },
         navy: {
-          50: '#d9dee8',
-          100: '#b3bdce',
-          200: '#8d9cb4',
-          300: '#677b9a',
-          400: '#4b6386',
-          500: '#2f4b72',
-          600: '#263c5b',
-          700: '#1c2d44',
-          800: '#131e2d',
-          900: '#0B1220',   // Charcoal Primary — bluer, less generic
-          950: '#060910',
+          50: '#F4F6F4',
+          100: '#E9EFEA',
+          200: '#DCE3DE',
+          300: '#B8C4BC',
+          400: '#88998E',
+          500: '#5C6E63',
+          600: '#4A5A50',
+          700: '#3B4D42',
+          800: '#2A3B31',
+          900: '#18221C',
+          950: '#0F1612',
         },
         surface: {
-          DEFAULT: '#0e1726',
-          dark: '#0B1220',   // Bluer charcoal base
-          light: '#151f33',
-          card: '#111A2B',   // Card backgrounds
-          hover: '#182640',
-          edge: '#243352',
+          DEFAULT: '#F4F6F4',
+          dark: '#F4F6F4',   // Crisp Botanical Paper base
+          light: '#FFFFFF',
+          card: '#FFFFFF',   // Card backgrounds
+          hover: '#E9EFEA',
+          edge: '#DCE3DE',
         },
       },
       fontFamily: {

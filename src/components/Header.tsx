@@ -1,5 +1,5 @@
-import React from 'react';
-import { Bell, Settings, LogOut, ChevronDown, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Bell, Settings, LogOut, ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, Sun, Moon } from 'lucide-react';
 import { User } from '../types/user';
 
 interface HeaderProps {
@@ -19,6 +19,18 @@ export const Header: React.FC<HeaderProps> = ({
   isSidebarCollapsed,
   onToggleSidebar
 }) => {
+  const [isDark, setIsDark] = useState<boolean>(() => localStorage.getItem('norro-theme') === 'dark');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      localStorage.setItem('norro-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('norro-theme', 'light');
+    }
+  }, [isDark]);
   const getInitials = (name: string) => {
     if (!name) return 'QS';
     const parts = name.trim().split(' ');
@@ -80,6 +92,16 @@ export const Header: React.FC<HeaderProps> = ({
           title="Settings"
         >
           <Settings className="w-4 h-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsDark((prev) => !prev)}
+          className="p-2 rounded-xl bg-surface-card/60 hover:bg-surface-card border border-surface-edge/30 text-brand-500 transition-colors"
+          title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
         <div className="h-5 w-px bg-surface-edge/30 mx-0.5 sm:mx-1"></div>

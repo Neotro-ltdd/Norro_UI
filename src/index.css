@@ -8,7 +8,12 @@
   body {
     background-color: #F4F6F4;
     color: #18221C;
-    @apply font-sans antialiased;
+    @apply font-sans antialiased transition-colors duration-200;
+  }
+
+  .dark body {
+    background-color: #0B1220;
+    color: #F8FAFC;
   }
 
   ::selection {
