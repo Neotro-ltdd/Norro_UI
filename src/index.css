@@ -133,3 +133,33 @@ input::-webkit-inner-spin-button {
 input[type=number] {
   -moz-appearance: textfield;
 }
+
+
+/* Light-mode global text contrast overrides for components authored with text-white */
+html:not(.dark) .text-white {
+  color: #18221C;
+}
+html:not(.dark) .text-white\/90,
+html:not(.dark) .text-white\/80,
+html:not(.dark) .text-white\/70 {
+  color: #2A3B31;
+}
+html:not(.dark) .text-white\/60,
+html:not(.dark) .text-white\/50,
+html:not(.dark) .text-white\/40 {
+  color: #5C6E63;
+}
+html:not(.dark) .bg-brand-500.text-white,
+html:not(.dark) .bg-brand-600.text-white,
+html:not(.dark) .bg-emerald-600.text-white,
+html:not(.dark) .bg-slate-900.text-white,
+html:not(.dark) .bg-\[\#3B4D42\].text-white,
+html:not(.dark) .bg-\[\#2A3B31\].text-white,
+html:not(.dark) .bg-brand-500 .text-white,
+html:not(.dark) .bg-brand-600 .text-white,
+html:not(.dark) .bg-emerald-600 .text-white,
+html:not(.dark) .bg-slate-900 .text-white,
+html:not(.dark) .bg-\[\#3B4D42\] .text-white,
+html:not(.dark) .bg-\[\#2A3B31\] .text-white {
+  color: #FFFFFF;
+}
