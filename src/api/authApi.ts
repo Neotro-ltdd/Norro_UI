@@ -1,4 +1,4 @@
-import { axiosClient, ApiResponseEnvelope } from './axiosClient';
+import { axiosClient, ApiResponseEnvelope, setAccessToken, clearAccessToken } from './axiosClient';
 
 // Re-export ApiResponseEnvelope as ApiResponse for backward compatibility
 export type ApiResponse<T> = ApiResponseEnvelope<T>;
@@ -50,7 +50,7 @@ export interface VerifyEmailResponse {
 export const loginApi = async (payload: LoginPayload): Promise<ApiResponseEnvelope<{ token: string }>> => {
   const response = await axiosClient.post<ApiResponseEnvelope<{ token: string }>>('/auth/login', payload);
   if (response.data?.data?.token) {
-    localStorage.setItem('norro_auth_token', response.data.data.token);
+    setAccessToken(response.data.data.token);
   }
   return response.data;
 };
@@ -64,7 +64,7 @@ export const registerApi = async (payload: RegisterPayload): Promise<ApiResponse
 export const verifyEmailApi = async (email: string, otp: string): Promise<ApiResponseEnvelope<VerifyEmailResponse>> => {
   const response = await axiosClient.post<ApiResponseEnvelope<VerifyEmailResponse>>('/auth/verify-email', { email, otp });
   if (response.data?.data?.token) {
-    localStorage.setItem('norro_auth_token', response.data.data.token);
+    setAccessToken(response.data.data.token);
   }
   return response.data;
 };
@@ -75,7 +75,7 @@ export const resendVerificationApi = async (email: string): Promise<ApiResponseE
 };
 
 export const logoutApi = async (): Promise<ApiResponseEnvelope<string>> => {
-  localStorage.removeItem('norro_auth_token');
+  clearAccessToken();
   const response = await axiosClient.post<ApiResponseEnvelope<string>>('/auth/logout');
   return response.data;
 };

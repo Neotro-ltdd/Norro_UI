@@ -1,10 +1,14 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { TakingOffPage } from './components/TakingOffPage';
-import { NeoppeAiPage } from './components/NeoppeAiPage';
-import { CommercialHubPage } from './components/CommercialHubPage';
+const NeoppeAiPage = React.lazy(() =>
+  import('./components/NeoppeAiPage').then((m) => ({ default: m.NeoppeAiPage }))
+);
+const CommercialHubPage = React.lazy(() =>
+  import('./components/CommercialHubPage').then((m) => ({ default: m.CommercialHubPage }))
+);
 import { ProjectsPage } from './components/ProjectsPage';
 import { RateAnalysisPage } from './components/RateAnalysisPage';
 import { MarketPricesPage } from './components/MarketPricesPage';
@@ -440,11 +444,13 @@ export const App: React.FC = () => {
             />
           )}
 
-          {activeTab === 'neoppe-ai' && <NeoppeAiPage />}
+          <Suspense fallback={<div className="p-6 text-sm text-navy-500">Loading workspace...</div>}>
+            {activeTab === 'neoppe-ai' && <NeoppeAiPage />}
 
-          {activeTab === 'commercial-hub' && (
-            <CommercialHubPage projects={accessibleProjects} activeProjectId={activeProjectId} />
-          )}
+            {activeTab === 'commercial-hub' && (
+              <CommercialHubPage projects={accessibleProjects} activeProjectId={activeProjectId} />
+            )}
+          </Suspense>
 
           {activeTab === 'taking-off' && (
             <TakingOffPage 
