@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
   Building2,
-  HardHat,
+  Calculator,
   Clock,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { NorroLogo } from './NorroLogo';
 
@@ -14,8 +15,6 @@ interface LandingPageProps {
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
-  const [previewMode, setPreviewMode] = useState<'qs' | 'contractor'>('qs');
-
   return (
     <div className="min-h-screen bg-[#F4F6F4] text-[#12261E] font-sans">
       {/* Navbar */}
@@ -48,7 +47,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
         <div className="bg-white rounded-3xl border border-[#DCE3DE] p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E9EFEA] text-[#16382B] text-xs font-semibold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" /> QS &amp; Contractor Commercial Platform
+              <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" /> Quantity Surveying &amp; Commercial Cost Platform
             </span>
 
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#12261E] leading-tight">
@@ -56,9 +55,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             </h1>
 
             <p className="text-base md:text-lg text-[#4A5A50] leading-relaxed max-w-2xl">
-              Unite deterministic <code className="text-xs bg-[#E9EFEA] px-1.5 py-0.5 rounded">.dxf</code> CAD
-              extraction, NRM2 dim-paper entry, BS 8666 rebar schedules, unit rate buildup, and
-              formula-driven BOQ exports—serving both Cost Consultants and Contractors.
+              Built for Quantity Surveyors and commercial cost teams—uniting NRM2 dim-paper
+              takeoff, deterministic <code className="text-xs bg-[#E9EFEA] px-1.5 py-0.5 rounded">.dxf</code> CAD
+              polygon extraction, BS 8666 Bar Bending Schedules, unit rate analysis, and
+              3-tab formula-driven BOQ Excel exports.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -78,81 +78,64 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             </div>
           </div>
 
-          {/* Interactive Preview Card */}
-          <div className="lg:col-span-5 bg-[#12261E] text-white rounded-2xl p-6 space-y-4 shadow-lg">
+          {/* Visual QS Preview Card */}
+          <div className="lg:col-span-5 bg-[#12261E] text-white rounded-2xl p-6 space-y-4 shadow-lg border border-[#1E3F31]">
             <div className="flex items-center justify-between border-b border-white/15 pb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#10B981]">
-                {previewMode === 'qs' ? 'QS Audit Proof' : 'Contractor Rate Buildup'}
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                QS Takeoff &amp; Audit Proof
               </span>
-              <div className="flex bg-white/10 rounded-full p-0.5 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setPreviewMode('qs')}
-                  className={`px-2.5 py-1 rounded-full font-medium transition-colors ${
-                    previewMode === 'qs' ? 'bg-[#10B981] text-[#12261E]' : 'text-white/70'
-                  }`}
-                >
-                  QS Audit View
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewMode('contractor')}
-                  className={`px-2.5 py-1 rounded-full font-medium transition-colors ${
-                    previewMode === 'contractor' ? 'bg-[#10B981] text-[#12261E]' : 'text-white/70'
-                  }`}
-                >
-                  Contractor View
-                </button>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#16382B] border border-[#10B981]/40 text-[11px] font-medium text-[#A7F3D0]">
+                NRM2 Verified
+              </span>
+            </div>
+
+            {/* Top Visual Zone: Mini SVG Floor-Plan / Takeoff Diagram */}
+            <div className="bg-[#0D1F18] rounded-xl p-3 border border-white/10">
+              <svg viewBox="0 0 320 110" className="w-full h-24" fill="none" aria-label="CAD Takeoff Zone Diagram">
+                {/* Grid lines */}
+                <line x1="20" y1="15" x2="20" y2="95" stroke="#1E3F31" strokeWidth="1" strokeDasharray="3 3" />
+                <line x1="300" y1="15" x2="300" y2="95" stroke="#1E3F31" strokeWidth="1" strokeDasharray="3 3" />
+                {/* Measured wall run */}
+                <rect x="28" y="34" width="264" height="16" rx="2" fill="#10B981" fillOpacity="0.25" stroke="#10B981" strokeWidth="1.5" />
+                {/* Opening deduction marker */}
+                <rect x="135" y="32" width="46" height="20" rx="2" fill="#12261E" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 2" />
+                <text x="158" y="45" textAnchor="middle" fill="#FBBF24" fontSize="9" fontWeight="bold">
+                  D1 / W2
+                </text>
+                {/* Callout tag */}
+                <rect x="188" y="64" width="104" height="22" rx="6" fill="#16382B" stroke="#A7F3D0" strokeWidth="1" />
+                <text x="240" y="78" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold">
+                  342.80 m² Net
+                </text>
+                <text x="28" y="24" fill="#CBD5E1" fontSize="9">
+                  225mm Sandcrete Blockwork • Ground Floor
+                </text>
+              </svg>
+            </div>
+
+            {/* Middle Breakdown */}
+            <div className="bg-white/5 rounded-xl p-3.5 space-y-2 text-xs border border-white/10">
+              <div className="flex justify-between items-center text-white">
+                <span>Gross Area</span>
+                <span className="font-semibold">368.40 m²</span>
+              </div>
+              <div className="flex justify-between items-center text-[#FBBF24]">
+                <span>Openings Deducted (D1, W2)</span>
+                <span className="font-semibold">- 25.60 m²</span>
+              </div>
+              <div className="flex justify-between items-center text-[#A7F3D0] pt-2 border-t border-white/15 text-sm font-bold">
+                <span>Net Takeoff</span>
+                <span>342.80 m²</span>
               </div>
             </div>
 
-            {previewMode === 'qs' ? (
-              <div className="space-y-3 text-sm">
-                <div className="bg-white/10 rounded-xl p-3 space-y-1">
-                  <div className="text-xs text-white/70">225mm Sandcrete Blockwork (Ground Floor)</div>
-                  <div className="flex justify-between font-mono text-xs pt-1">
-                    <span>Gross Area:</span>
-                    <span>368.40 m²</span>
-                  </div>
-                  <div className="flex justify-between font-mono text-xs text-amber-300">
-                    <span>Less Openings (D1, W2):</span>
-                    <span>- 25.60 m²</span>
-                  </div>
-                  <div className="flex justify-between font-mono text-sm font-bold text-[#10B981] pt-1 border-t border-white/10">
-                    <span>Net Quantity:</span>
-                    <span>342.80 m²</span>
-                  </div>
-                </div>
-                <div className="text-[11px] font-mono text-white/70">
-                  CAD Handle #4A9F • Synced to BoqLine AI-001 • Excel =SUMIFS()
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-3 text-sm">
-                <div className="bg-white/10 rounded-xl p-3 space-y-1">
-                  <div className="text-xs text-white/70">Unit Rate Buildup (₦ / m²)</div>
-                  <div className="flex justify-between font-mono text-xs pt-1">
-                    <span>Blocks + Mortar (5% waste):</span>
-                    <span>₦1,820.00</span>
-                  </div>
-                  <div className="flex justify-between font-mono text-xs">
-                    <span>Mason &amp; Labour Gang:</span>
-                    <span>₦480.00</span>
-                  </div>
-                  <div className="flex justify-between font-mono text-xs">
-                    <span>Overhead &amp; Profit (15%):</span>
-                    <span>₦345.00</span>
-                  </div>
-                  <div className="flex justify-between font-mono text-sm font-bold text-[#10B981] pt-1 border-t border-white/10">
-                    <span>Tender Unit Rate:</span>
-                    <span>₦2,645.00 / m²</span>
-                  </div>
-                </div>
-                <div className="text-[11px] font-mono text-white/70">
-                  342.80 m² × ₦2,645.00 = ₦906,706.00
-                </div>
-              </div>
-            )}
+            {/* Bottom BOQ & Export Strip */}
+            <div className="flex items-center justify-between text-[11px] text-[#CBD5E1] pt-1">
+              <span>BoqLine AI-001 • Rate Analyzed</span>
+              <span className="inline-flex items-center gap-1 text-[#A7F3D0] font-medium">
+                <FileSpreadsheet className="w-3.5 h-3.5" /> 3-Tab .xlsx Ready
+              </span>
+            </div>
           </div>
         </div>
 
@@ -160,10 +143,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
         <section id="who-its-for" className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl md:text-3xl font-bold text-[#12261E]">
-              Built for Both Sides of the Project
+              Built for Quantity Surveying Teams
             </h2>
             <p className="text-sm text-[#4A5A50]">
-              One shared source of truth from drawing measurement to tender pricing.
+              One auditable source of truth from drawing measurement to tender pricing.
             </p>
           </div>
 
@@ -172,7 +155,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               <div className="w-11 h-11 rounded-xl bg-[#E9EFEA] text-[#16382B] flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold text-[#12261E]">Quantity Surveyors &amp; Consultants</h3>
+              <h3 className="text-xl font-bold text-[#12261E]">Cost Consultants &amp; QS Practices</h3>
               <ul className="space-y-2 text-sm text-[#4A5A50]">
                 <li>• NRM2-aligned dim-paper with over-deduction warnings</li>
                 <li>• Verifiable `.dxf` CAD calculation logs &amp; coordinate traceability</li>
@@ -182,9 +165,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
 
             <div className="bg-white rounded-2xl border border-[#DCE3DE] p-7 space-y-4">
               <div className="w-11 h-11 rounded-xl bg-[#E9EFEA] text-[#16382B] flex items-center justify-center">
-                <HardHat className="w-5 h-5" />
+                <Calculator className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold text-[#12261E]">Contractors &amp; Estimators</h3>
+              <h3 className="text-xl font-bold text-[#12261E]">Commercial &amp; Estimating Teams</h3>
               <ul className="space-y-2 text-sm text-[#4A5A50]">
                 <li>• Material, labour &amp; plant unit rate buildup</li>
                 <li>• 1D rebar nesting &amp; offcut optimization</li>
