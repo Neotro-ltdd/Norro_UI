@@ -105,6 +105,15 @@ export async function syncTakeOffToBoqApi(
   return res.data.data;
 }
 
+export async function getTakeOffTaxonomyApi(): Promise<{
+  categories: Array<{ id: string; name: string }>;
+  presets: Array<{ id: string; name: string; tradeCategoryId?: string }>;
+  mixPresets: Array<{ id: string; name: string; category: string }>;
+}> {
+  const res = await axiosClient.get('/v1/neoppe-ai/taxonomy');
+  return res.data.data;
+}
+
 export async function downloadTakeOffExcelApi(jobId: string, fileName: string): Promise<void> {
   const res = await axiosClient.get(`/v1/neoppe-ai/takeoffs/${jobId}/export`, {
     responseType: 'blob',

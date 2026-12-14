@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Bot,
   Upload,
@@ -15,6 +15,7 @@ import {
   getTakeOffJobApi,
   explainTakeOffFigureApi,
   downloadTakeOffExcelApi,
+  getTakeOffTaxonomyApi,
   TakeOffJobDetail,
   ExplainFigureResponse,
   TakeOffSegmentDto,
@@ -23,12 +24,23 @@ import {
 export const NeoppeAiPage: React.FC = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [floorLevel, setFloorLevel] = useState('Ground Floor');
-  const [elementCategory, setElementCategory] = useState<'Wall' | 'Concrete' | 'Finish' | 'Opening'>('Wall');
+  const [elementCategory, setElementCategory] = useState<
+    'Wall' | 'Concrete' | 'Finish' | 'Opening' | 'Substructure' | 'Formwork' | 'Roofing' | 'MEP' | 'External'
+  >('Wall');
   const [materialFilter, setMaterialFilter] = useState('225mm Sandcrete Blockwork');
   const [mixRatio, setMixRatio] = useState('1:2:4 (Grade 25)');
   const [defaultThicknessMm, setDefaultThicknessMm] = useState(225);
   const [clearHeightM, setClearHeightM] = useState(3.0);
   const [slabThicknessM, setSlabThicknessM] = useState(0.15);
+  const [dbMixPresets, setDbMixPresets] = useState<Array<{ id: string; name: string; category: string }>>([]);
+
+  useEffect(() => {
+    getTakeOffTaxonomyApi()
+      .then((tax) => {
+        if (tax?.mixPresets?.length) setDbMixPresets(tax.mixPresets);
+      })
+      .catch(() => {});
+  }, []);
   const [isUploading, setIsUploading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [jobDetail, setJobDetail] = useState<TakeOffJobDetail | null>(null);
@@ -176,7 +188,16 @@ export const NeoppeAiPage: React.FC = () => {
             <select
               value={elementCategory}
               onChange={(e) => {
-                const val = e.target.value as 'Wall' | 'Concrete' | 'Finish' | 'Opening';
+                const val = e.target.value as
+                  | 'Wall'
+                  | 'Concrete'
+                  | 'Finish'
+                  | 'Opening'
+                  | 'Substructure'
+                  | 'Formwork'
+                  | 'Roofing'
+                  | 'MEP'
+                  | 'External';
                 setElementCategory(val);
                 if (val === 'Wall') {
                   setMaterialFilter('225mm Sandcrete Blockwork');
@@ -185,16 +206,31 @@ export const NeoppeAiPage: React.FC = () => {
                   setMaterialFilter('Slabs');
                 } else if (val === 'Finish') {
                   setMaterialFilter('Floor Tiling');
+                } else if (val === 'Substructure') {
+                  setMaterialFilter('Foundation Trench Excavation');
+                } else if (val === 'Formwork') {
+                  setMaterialFilter('Slab Soffit Formwork');
+                } else if (val === 'Roofing') {
+                  setMaterialFilter('Longspan Aluminium Roofing');
+                } else if (val === 'MEP') {
+                  setMaterialFilter('Plumbing Pipework');
+                } else if (val === 'External') {
+                  setMaterialFilter('Interlocking Paving');
                 } else {
                   setMaterialFilter('Doors & Windows');
                 }
               }}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
-              <option value="Wall">Walls & Partitions</option>
+              <option value="Substructure">Substructure & Earthworks</option>
               <option value="Concrete">Concrete Works</option>
+              <option value="Formwork">Formwork & Reinforcement</option>
+              <option value="Wall">Walls & Partitions</option>
+              <option value="Roofing">Roofing & Carpentry</option>
               <option value="Finish">Floor & Wall Finishes</option>
               <option value="Opening">Openings (Doors & Windows)</option>
+              <option value="MEP">MEP Services (Plumbing & Electrical)</option>
+              <option value="External">External Works (Paving, Fence, Drainage)</option>
             </select>
           </div>
         </div>
@@ -247,6 +283,44 @@ export const NeoppeAiPage: React.FC = () => {
                   <option value="Doors & Windows">Doors & Windows (Nr)</option>
                 </>
               )}
+              {elementCategory === 'Substructure' && (
+                <>
+                  <option value="Site Clearance">Site Clearance (m²)</option>
+                  <option value="Foundation Trench Excavation">Foundation Trench Excavation (m³)</option>
+                  <option value="Hardcore Filling">Hardcore / Earth Filling (m³)</option>
+                  <option value="Damp Proof Membrane">Damp Proof Membrane — DPM (m²)</option>
+                </>
+              )}
+              {elementCategory === 'Formwork' && (
+                <>
+                  <option value="Slab Soffit Formwork">Slab Soffit Formwork (m²)</option>
+                  <option value="Beam Sides & Soffit Formwork">Beam Sides & Soffit Formwork (m²)</option>
+                  <option value="Column Formwork">Column Formwork (m²)</option>
+                  <option value="Steel Reinforcement">Steel Reinforcement (kg / t)</option>
+                </>
+              )}
+              {elementCategory === 'Roofing' && (
+                <>
+                  <option value="Longspan Aluminium Roofing">Longspan Aluminium Roofing (m²)</option>
+                  <option value="Roof Trusses & Purlins">Roof Trusses & Purlins (LM)</option>
+                  <option value="Fascia & Eaves">Fascia & Eaves (LM)</option>
+                </>
+              )}
+              {elementCategory === 'MEP' && (
+                <>
+                  <option value="Plumbing Pipework">Plumbing Pipework (LM)</option>
+                  <option value="Electrical Conduits">Electrical Conduits (LM)</option>
+                  <option value="Sanitaryware & Fittings">Sanitaryware & Fittings (Nr)</option>
+                  <option value="Sockets, Switches & DBs">Sockets, Switches & DBs (Nr)</option>
+                </>
+              )}
+              {elementCategory === 'External' && (
+                <>
+                  <option value="Interlocking Paving">Interlocking Paving (m²)</option>
+                  <option value="Perimeter Fencing">Perimeter Fencing (LM)</option>
+                  <option value="External Drainage">External Drainage (LM)</option>
+                </>
+              )}
             </select>
           </div>
 
@@ -264,6 +338,11 @@ export const NeoppeAiPage: React.FC = () => {
                   <option value="1:2:4 (Grade 25)">1:2:4 (Grade 25 — Structural)</option>
                   <option value="1:1.5:3 (Grade 30)">1:1.5:3 (Grade 30 — Heavy)</option>
                   <option value="1:3:6 (Grade 15)">1:3:6 (Grade 15 — Blinding)</option>
+                  {dbMixPresets.map((m) => (
+                    <option key={m.id} value={m.name}>
+                      {m.name} (DB)
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
