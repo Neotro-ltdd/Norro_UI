@@ -7,40 +7,20 @@ import {
   HardHat,
   Clock,
 } from 'lucide-react';
-import { NorroLogo, LogoConcept } from './NorroLogo';
+import { NorroLogo } from './NorroLogo';
 
 interface LandingPageProps {
   onGetStarted: () => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
-  const [logoConcept, setLogoConcept] = useState<LogoConcept>('A');
   const [previewMode, setPreviewMode] = useState<'qs' | 'contractor'>('qs');
 
   return (
     <div className="min-h-screen bg-[#F4F6F4] text-[#12261E] font-sans">
       {/* Navbar */}
       <header className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <NorroLogo concept={logoConcept} />
-          <div className="hidden sm:flex items-center gap-1 bg-white border border-[#DCE3DE] rounded-full px-2 py-1 text-[11px]">
-            <span className="text-[#5C6E63] px-1">Logo:</span>
-            {(['A', 'B', 'C'] as LogoConcept[]).map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setLogoConcept(c)}
-                className={`px-2 py-0.5 rounded-full font-semibold transition-colors ${
-                  logoConcept === c
-                    ? 'bg-[#16382B] text-white'
-                    : 'text-[#4A5A50] hover:bg-[#E9EFEA]'
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
+        <NorroLogo />
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A5A50]">
           <a href="#how-it-works" className="hover:text-[#12261E] transition-colors">
@@ -260,7 +240,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
       {/* Footer */}
       <footer className="border-t border-[#DCE3DE] bg-white">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <NorroLogo concept={logoConcept} />
+          <NorroLogo />
           <div className="flex items-center gap-6 text-xs text-[#5C6E63]">
             <a href="#how-it-works" className="hover:text-[#12261E]">How It Works</a>
             <a href="#who-its-for" className="hover:text-[#12261E]">Who It&apos;s For</a>
